@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекція №14: Доброчесність як невід'ємна складова у діяльності службових осіб ДКСУ - Довідник з заповнення граф звітності</title>
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Link to the design stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <!-- Google Fonts for premium headers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: var(--spacing-lg);
+      transition: all 0.3s ease;
+    }
+    
+    .back-link:hover {
+      color: var(--color-accent-hover);
+      transform: translateX(-4px);
+    }
+    
+    .page-content-card {
+      background-color: var(--surface-color);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      border: 1px solid rgba(203, 178, 156, var(--border-opacity));
+      box-shadow: 0 4px 20px var(--shadow-color);
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .page-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      line-height: 1.3;
+      margin-bottom: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+    
+    .page-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xl);
+      line-height: 1.6;
+    }
+    
+    .instruction-section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--color-accent);
+      margin-top: var(--spacing-xl);
+      margin-bottom: var(--spacing-md);
+      padding-bottom: var(--spacing-xs);
+      border-bottom: 2px solid rgba(203, 178, 156, 0.2);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .subsection-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-top: var(--spacing-lg);
+      margin-bottom: var(--spacing-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .text-paragraph {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: var(--spacing-md);
+      text-align: justify;
+    }
+
+    .list-item {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--spacing-sm);
+      margin-left: var(--spacing-lg);
+    }
+    
+    .callout-box {
+      background-color: rgba(139, 94, 60, 0.05);
+      border-left: 4px solid var(--color-accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--spacing-md) var(--spacing-lg);
+      margin: var(--spacing-md) 0;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .quote-box {
+      background-color: rgba(139, 94, 60, 0.08);
+      border-left: 4px solid var(--color-accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--spacing-md) var(--spacing-lg);
+      margin: var(--spacing-md) 0;
+      font-style: italic;
+      color: var(--text-primary);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .new-badge {
+      background: linear-gradient(135deg, var(--color-accent) 0%, #A06D46 100%);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+    
+    .print-btn-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-md);
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+    }
+    
+    .print-btn {
+      background-color: var(--color-accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(139, 94, 60, 0.2);
+    }
+    
+    .print-btn:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(139, 94, 60, 0.3);
+    }
+    
+    .print-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Cards Grid */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-md);
+      margin: var(--spacing-md) 0 var(--spacing-lg) 0;
+    }
+
+    .flow-card {
+      background: rgba(139, 94, 60, 0.04);
+      border: 1px solid rgba(203, 178, 156, 0.3);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      transition: all 0.3s ease;
+    }
+
+    .flow-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    .flow-card-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .flow-card-desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Timeline styles */
+    .timeline {
+      position: relative;
+      margin: var(--spacing-md) 0 var(--spacing-lg) 0;
+      padding-left: 28px;
+      border-left: 3px solid var(--color-accent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -35px;
+      top: 4px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      box-shadow: 0 0 0 4px var(--surface-color);
+    }
+
+    .timeline-year {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--color-accent);
+      margin-bottom: 2px;
+    }
+
+    .timeline-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Print Styles */
+    @media print {
+      @page {
+        size: A4;
+        margin: 20mm 15mm 20mm 15mm;
+      }
+      
+      body {
+        background-color: #ffffff !important;
+        background-image: none !important;
+        color: #111111 !important;
+        font-family: 'Times New Roman', Times, serif !important;
+        font-size: 12pt !important;
+        line-height: 1.5 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      
+      .app-container {
+        display: block !important;
+        min-height: auto !important;
+      }
+      
+      .app-container > header, 
+      .app-container > footer,
+      .back-link,
+      .print-btn-container {
+        display: none !important;
+      }
+      
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+      
+      .page-content-card {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        animation: none !important;
+      }
+      
+      .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #1a365d;
+        padding-bottom: 12px;
+      }
+      
+      .print-header .title {
+        font-size: 16pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #1a365d;
+        margin: 0 0 8px 0;
+        letter-spacing: 0.5px;
+      }
+      
+      .print-header .subtitle {
+        font-size: 11pt;
+        font-style: italic;
+        color: #4a5568;
+        margin: 0;
+      }
+      
+      .page-title, .page-subtitle, .new-badge {
+        display: none !important;
+      }
+      
+      .instruction-section-title {
+        font-size: 13pt !important;
+        font-weight: bold !important;
+        color: #1a365d !important;
+        background-color: #edf2f7 !important;
+        padding: 6px 10px !important;
+        margin-top: 18px !important;
+        margin-bottom: 10px !important;
+        border-left: 4px solid #2b6cb0 !important;
+        border-bottom: none !important;
+        page-break-after: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .subsection-title {
+        font-size: 12pt !important;
+        font-weight: bold !important;
+        color: #111111 !important;
+        margin-top: 12px !important;
+      }
+      
+      .text-paragraph {
+        font-size: 11pt !important;
+        color: #2d3748 !important;
+        margin-bottom: 10px !important;
+        text-align: justify !important;
+      }
+      
+      .list-item {
+        font-size: 11pt !important;
+        color: #2d3748 !important;
+        margin-bottom: 6px !important;
+        margin-left: 15px !important;
+      }
+      
+      .callout-box, .quote-box {
+        background-color: #f7fafc !important;
+        border-left: 3px solid #4a5568 !important;
+        padding: 8px 12px !important;
+        margin: 12px 0 !important;
+        font-size: 10.5pt !important;
+        color: #1a202c !important;
+        page-break-inside: avoid;
+      }
+
+      .timeline {
+        border-left: 2px solid #4a5568 !important;
+        padding-left: 20px !important;
+      }
+
+      .timeline-dot {
+        left: -26px !important;
+        background-color: #4a5568 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="header-title-link" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: var(--spacing-md);">
+        <i class="fas fa-coffee logo-icon"></i>
+        <div class="header-titles">
+          <h1>
+            <span class="desktop-title">Довідник граф звітності</span>
+            <span class="mobile-title">Довідник звітності</span>
+          </h1>
+        </div>
+      </a>
+      <div class="header-actions">
+        <!-- Theme Toggle Switcher -->
+        <div class="theme-switch-container" id="theme-toggle" title="Змінити тему оформлення">
+          <div class="theme-switch-option active" id="theme-dark-opt"><i class="fas fa-moon"></i></div>
+          <div class="theme-switch-option" id="theme-light-opt"><i class="fas fa-sun"></i></div>
+          <div class="theme-switch-slider"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="max-width: 1000px; margin: 0 auto; width: 100%; padding: var(--spacing-xl) var(--spacing-lg);">
+
+      <!-- Back Link -->
+      <a href="lectures.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Назад до списку лекцій
+      </a>
+
+      <!-- Print-only Header -->
+      <div class="print-header" style="display: none;">
+        <h1 class="title">ЛЕКЦІЯ 14: ДОБРОЧЕСНІСТЬ ЯК НЕВІД'ЄМНА СКЛАДОВА У ДІЯЛЬНОСТІ СЛУЖБОВИХ ОСІБ ДЕРЖАВНОЇ КАЗНАЧЕЙСЬКОЇ СЛУЖБИ УКРАЇНИ</h1>
+        <p class="subtitle">Матеріали навчання з питань запобігання та виявлення корупції</p>
+      </div>
+
+      <!-- Page Card -->
+      <section class="page-content-card">
+        <span class="new-badge"><i class="fas fa-bookmark"></i> Лекція 14</span>
+        <h2 class="page-title">ЛЕКЦІЯ 14<br><span style="font-size: 1.35rem; font-weight: 600;">Доброчесність як невід'ємна складова у діяльності службових осіб Державної казначейської служби України</span></h2>
+        <p class="page-subtitle">Навчально-методичні матеріали щодо сутності доброчесності, етичних стандартів казначейського обслуговування, етапів правового розвитку, ключових превентивних механізмів та розбудови суспільної довіри.</p>
+        
+        <!-- Print Button -->
+        <div class="print-btn-container">
+          <span style="font-size: 0.9rem; color: var(--text-secondary);"><i class="fas fa-award"></i> Професійна етика та доброчесність</span>
+          <button class="print-btn" onclick="window.print()">
+            <i class="fas fa-print"></i> Роздрукувати / Зберегти PDF
+          </button>
+        </div>
+
+        <!-- Plan -->
+        <div class="callout-box" style="margin-bottom: var(--spacing-lg);">
+          <strong><i class="fas fa-list-ol"></i> Зміст лекції:</strong>
+          <div style="margin-top: 8px; line-height: 1.6;">
+            1. <strong>Поняття доброчесності та її сутність</strong> (етимологія, стандарти ОЕСР).<br>
+            2. <strong>Доброчесність у професійній діяльності службовців ДКСУ</strong> (управління публічними фінансами, належне поводження з громадянами).<br>
+            3. <strong>Законодавчий розвиток принципу доброчесності в Україні</strong> (етапи 2006, 2011, 2015 років).<br>
+            4. <strong>Ключові антикорупційні механізми забезпечення доброчесності</strong> (декларування, конфлікт інтересів, подарунки, сумісництво, викривачі).<br>
+            5. <strong>Значення відкритої комунікації та розбудова довіри</strong> до органів державної влади.
+          </div>
+        </div>
+
+        <!-- 1. Concept of integrity -->
+        <div class="instruction-section-title">
+          <i class="fas fa-heart-circle-check"></i> 1. Поняття доброчесності та її сутність
+        </div>
+
+        <div class="quote-box">
+          «Доброчесність означає чинити правильно, навіть коли ніхто не бачить».
+        </div>
+
+        <p class="text-paragraph">
+          У розширеному розумінні <strong>суспільна доброчесність</strong> — це послідовне дотримання та відданість загальновизнаним етичним цінностям, принципам та нормам із метою обстоювання й виведення суспільних інтересів у пріоритет відносно приватних у суспільному житті.
+        </p>
+
+        <p class="text-paragraph">
+          Етимологічно слово «доброчесність» складається з двох слів — <strong>«добрий»</strong> та <strong>«чесний»</strong>, що характеризує особу, яка живе чесно та неухильно дотримується норм моралі.
+        </p>
+
+        <p class="text-paragraph">
+          <strong>Організація економічного співробітництва та розвитку (ОЕСР)</strong> виділяє три ключові складники доброчесності:
+        </p>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-ban"></i> Складник 1</div>
+            <div class="flow-card-title">Нетерпимість до корупції</div>
+            <div class="flow-card-desc">
+              Абсолютна нульова толерантність до будь-яких проявів корупційних або пов'язаних з корупцією дій у публічному секторі.
+            </div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-scale-balanced"></i> Складник 2</div>
+            <div class="flow-card-title">Етичні норми та принципи</div>
+            <div class="flow-card-desc">
+              Неухильне дотримання високих етичних стандартів і принципів справедливості у професійному та суспільному житті.
+            </div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-gavel"></i> Складник 3</div>
+            <div class="flow-card-title">Дотримання законів</div>
+            <div class="flow-card-desc">
+              Чітке слідування верховенству права, законам та встановленим адміністративним і фінансовим регламентам.
+            </div>
+          </div>
+        </div>
+
+        <p class="text-paragraph">
+          ОЕСР рекомендує впроваджувати та розвивати принципи доброчесності не лише на державній службі, а й на рівні всього суспільства.
+        </p>
+
+        <!-- 2. Professional activity in Treasury -->
+        <div class="instruction-section-title">
+          <i class="fas fa-building-columns"></i> 2. Доброчесність у професійній діяльності службовців ДКСУ
+        </div>
+
+        <p class="text-paragraph">
+          У контексті професійної діяльності державних службовців поняття доброчесність визначається як виконання обов’язків на основі <strong>належного поводження з громадянами</strong>, які отримують державні послуги або зазнають впливу державної політики.
+        </p>
+
+        <p class="text-paragraph">
+          Державна служба нерозривно пов’язана з мораллю, етикою та моральним складом службовця. Службовці ухвалюють рішення, які мають вагоме значення для повсякденного життя громадян, зокрема <strong>у сфері управління публічними фінансами та казначейського обслуговування</strong>.
+        </p>
+
+        <div class="callout-box">
+          <strong><i class="fas fa-shield-halved"></i> Роль людського чинника:</strong><br>
+          Вміння поводитися з людьми належним чином, діяти неупереджено, виважено та відкрито є одним із найважливіших факторів досягнення успіху у службовій діяльності працівників органів Казначейства.
+        </div>
+
+        <!-- 3. Legislative development -->
+        <div class="instruction-section-title">
+          <i class="fas fa-landmark"></i> 3. Законодавчий розвиток принципу доброчесності в Україні
+        </div>
+
+        <p class="text-paragraph">
+          Еволюція правового регулювання доброчесності в Україні проходила такі важливі етапи:
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2006 рік</div>
+            <div class="timeline-desc">
+              Затвердження Концепції подолання корупції в Україні «На шляху до доброчесності» Указом Президента України — першого системного документа, де сформовано заходи підвищення доброчесності держслужбовців та дієвого контролю влади з боку громадянського суспільства.
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2011 рік</div>
+            <div class="timeline-desc">
+              Закріплення доброчесності як одного з базових керівних принципів у Законі України «Про державну службу».
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2015 рік</div>
+            <div class="timeline-desc">
+              Законодавче визначення доброчесності як <strong>«спрямованості дій державного службовця на захист публічних інтересів та відмови від превалювання приватного інтересу під час здійснення наданих йому повноважень»</strong>.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Key mechanisms -->
+        <div class="instruction-section-title">
+          <i class="fas fa-toolbox"></i> 4. Ключові антикорупційні механізми забезпечення доброчесності
+        </div>
+
+        <p class="text-paragraph">
+          Сьогодні принцип доброчесності реалізується через чітко визначені антикорупційні інструменти Закону України «Про запобігання корупції»:
+        </p>
+
+        <div class="flow-card" style="margin-bottom: var(--spacing-md); border-left: 4px solid var(--color-accent);">
+          <div class="flow-card-num"><i class="fas fa-file-invoice-dollar"></i> Електронне декларування та фінансовий контроль</div>
+          <div class="flow-card-desc">
+            • Публічні службовці зобов’язані подавати декларації із зазначенням майна, доходів, витрат та зобов’язань фінансового характеру.<br>
+            • Законодавством встановлено оновлені порогові значення фінансової відповідальності за недостовірне декларування, знижено пороги кримінальної відповідальності за незаконне збагачення (ст. 368-5 КК України), а також відкориговано межі для цивільної конфіскації необґрунтованих активів (ст. 290 ЦПК України).<br>
+            • Нормативно визначено чіткі строки перебування відомостей про осіб у Реєстрі порушників НАЗК (1 рік для адміністративних/цивільних стягнень, до погашення судимості — для кримінальних).
+          </div>
+        </div>
+
+        <div class="flow-card" style="margin-bottom: var(--spacing-md); border-left: 4px solid var(--color-accent);">
+          <div class="flow-card-num"><i class="fas fa-scale-unbalanced"></i> Запобігання та врегулювання конфлікту інтересів</div>
+          <div class="flow-card-desc">
+            Службовці зобов'язані знати поняття конфлікту інтересів, вчасно інформувати безпосереднього керівника про його наявність та не ухвалювати рішень і не вчиняти дій в умовах реального чи потенційного конфлікту інтересів.
+          </div>
+        </div>
+
+        <div class="flow-card" style="margin-bottom: var(--spacing-md); border-left: 4px solid var(--color-accent);">
+          <div class="flow-card-num"><i class="fas fa-gift"></i> Обмеження щодо одержання подарунків</div>
+          <div class="flow-card-desc">
+            Законом України «Про запобігання корупції» керівникам установ прямо забороняється отримувати подарунки від своїх підлеглих, а також встановлено суворі ліміти на подарунки, які відповідають загальновизнаним уявленням про гостинність.
+          </div>
+        </div>
+
+        <div class="flow-card" style="margin-bottom: var(--spacing-md); border-left: 4px solid var(--color-accent);">
+          <div class="flow-card-num"><i class="fas fa-briefcase"></i> Обмеження щодо суміщення та сумісництва (ст. 25 Закону)</div>
+          <div class="flow-card-desc">
+            • Службовцям категорично забороняється займатися іншою оплачуваною або підприємницькою діяльністю.<br>
+            • <strong>Винятки:</strong> викладацька, наукова і творча діяльність, медична практика, інструкторська та суддівська практика зі спорту.
+          </div>
+        </div>
+
+        <div class="flow-card" style="margin-bottom: var(--spacing-md); border-left: 4px solid var(--color-accent);">
+          <div class="flow-card-num"><i class="fas fa-bullhorn"></i> Інститут викривачів та формування культури повідомлення про корупцію</div>
+          <div class="flow-card-desc">
+            • Впроваджено Єдиний портал повідомлень викривачів та Порядок організації роботи з повідомленнями про корупцію.<br>
+            • Діють законодавчі гарантії комплексного захисту викривачів (правового, трудового, особистого) та дієві механізми їх заохочення.
+          </div>
+        </div>
+
+        <!-- 5. Communication and trust -->
+        <div class="instruction-section-title">
+          <i class="fas fa-comments"></i> 5. Значення відкритої комунікації та розбудова довіри
+        </div>
+
+        <p class="text-paragraph">
+          Часта та відкрита комунікація на тему доброчесності є критично важливою для формування здорового морально-психологічного клімату в колективі. Регулярні обговорення та практичні дискусії підвищують обізнаність співробітників щодо етичних стандартів і підтверджують, що керівництво вважає доброчесність <strong>основною організаційною цінністю</strong>.
+        </p>
+
+        <div class="callout-box" style="border-left-color: #2B6CB0; background: rgba(43, 108, 176, 0.05);">
+          <strong><i class="fas fa-handshake-angle" style="color: #2B6CB0;"></i> Стратегічна мета:</strong><br>
+          Утвердження принципу доброчесності є не лише інструментом запобігання корупції, а й ключовою передумовою <strong>зростання довіри громадян до Державної казначейської служби України</strong> та системи публічної служби в цілому.
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026. Засоби візуалізації розроблено на основі <strong>Exchanger Coffee Design System</strong>.<span id="visitor-counter"> <i class="fas fa-coffee" style="font-size: 0.85em;" title="Кава"></i></span></p>
+    </footer>
+  </div>
+
+  <!-- In-page theme control script -->
+  <script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const darkOpt = document.getElementById('theme-dark-opt');
+    const lightOpt = document.getElementById('theme-light-opt');
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.body.classList.add('light-theme');
+        darkOpt.classList.remove('active');
+        lightOpt.classList.add('active');
+      } else {
+        document.body.classList.remove('light-theme');
+        darkOpt.classList.add('active');
+        lightOpt.classList.remove('active');
+      }
+      localStorage.setItem('coffee-theme', theme);
+    }
+
+    // Initialize theme from storage
+    const storedTheme = localStorage.getItem('coffee-theme') || 'dark';
+    applyTheme(storedTheme);
+
+    // Toggle click handler
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+      applyTheme(currentTheme);
+    });
+  </script>
+  <!-- Visitor Counter Script -->
+  <script>
+    (function() {
+      const counterSpan = document.getElementById('visitor-counter');
+      if (counterSpan) {
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/wiki.lexis.blog')
+          .then(response => response.json())
+          .then(data => {
+            if (data && data.value !== undefined) {
+              counterSpan.textContent = ' ' + data.value;
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
+
