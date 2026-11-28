@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>НАДС // Тренажер тестування на державну службу</title>
+  <!-- JetBrains Mono Font from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-title">
+          <span class="brand-icon"></span>
+          <h1 class="headline-display">NADS LEARN</h1>
+        </div>
+        <span class="label-caps brand-sub">ТЕСТУВАННЯ ЗАКОНОДАВСТВА УКРАЇНИ // НАДС №30-21</span>
+        <a href="../index.html" class="nav-btn label-caps" style="text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+          ← НА ГОЛОВНУ
+        </a>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button id="tab-practice" class="nav-btn label-caps active" data-mode="practice">ПРАКТИКА</button>
+        <button id="tab-exam" class="nav-btn label-caps" data-mode="exam">ІСПИТ (40 ПИТАНЬ)</button>
+        <button id="tab-mistakes" class="nav-btn label-caps" data-mode="mistakes">
+          ПОМИЛКИ <span id="mistakes-count-badge">(0)</span>
+        </button>
+        <button id="tab-stats" class="nav-btn label-caps" data-mode="stats">СТАТИСТИКА</button>
+      </nav>
+    </header>
+
+    <!-- Section Filter Bar (Visible in Practice Mode) -->
+    <section id="filter-container" class="filter-bar">
+      <label for="section-select" class="label-caps filter-label">РОЗДІЛ:</label>
+      <select id="section-select" class="section-select">
+        <option value="ALL">Всі розділи (585 питань)</option>
+        <option value="I. Питання на перевірку знання Конституції України">I. Конституція України (174)</option>
+        <option value="II. Питання на перевірку знання Закону України «Про державну службу»">II. Закон «Про державну службу» (125)</option>
+        <option value="III. Питання на перевірку знання Закону України «Про запобігання корупції»">III. Закон «Про запобігання корупції» (105)</option>
+        <option value="IV. Питання на перевірку знання спеціального законодавства">IV. Спеціальне законодавство (181)</option>
+      </select>
+    </section>
+
+    <!-- Main Quiz Card -->
+    <main id="quiz-card" class="card">
+      <!-- Meta Information -->
+      <div class="card-meta">
+        <div style="display: flex; gap: var(--space-xs); align-items: center; flex-wrap: wrap;">
+          <span id="badge-mode" class="badge label-caps">РЕЖИМ: ПРАКТИКА</span>
+          <span id="badge-counter" class="badge label-caps">ПИТАННЯ 1 / 174</span>
+        </div>
+        <div id="exam-timer" class="timer-box label-caps">40:00</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div id="progress-bar-fill" class="progress-fill"></div>
+      </div>
+
+      <!-- Section Title Badge -->
+      <div id="question-section-title" class="label-caps" style="color: var(--coffee-secondary);">
+        I. Питання на перевірку знання Конституції України
+      </div>
+
+      <!-- Question Text -->
+      <div class="question-content">
+        <h2 id="question-text" class="question-text">
+          Завантаження запитання...
+        </h2>
+
+        <!-- Options Container -->
+        <div id="options-container" class="options-list">
+          <!-- Dynamically populated options -->
+        </div>
+      </div>
+
+      <!-- Feedback Banner (Practice Mode) -->
+      <div id="feedback-banner" class="feedback-box body-md"></div>
+
+      <!-- Actions / Footer -->
+      <div class="card-actions">
+        <div style="display: flex; gap: var(--space-sm);">
+          <button id="btn-prev" class="btn-secondary label-caps">← НАЗАД</button>
+          <button id="btn-next" class="btn-primary label-caps">ДАЛІ →</button>
+        </div>
+
+        <div style="display: flex; gap: var(--space-sm);">
+          <button id="btn-finish-exam" class="btn-primary label-caps" style="display: none; background-color: var(--coffee-surface);">
+            ЗАВЕРШИТИ ТЕСТ
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Question Quick-Jump Map -->
+      <div id="exam-map-container" style="display: none;">
+        <span class="label-caps" style="color: var(--coffee-secondary); display: block; margin-bottom: 6px;">КАРТА ПИТАНЬ:</span>
+        <div id="exam-map" class="question-map"></div>
+      </div>
+    </main>
+
+    <!-- Stats & Overview View -->
+    <section id="stats-view" class="card" style="display: none;">
+      <h2 class="headline-lg">ПРОГРЕС ТА СТАТИСТИКА</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label label-caps">ПРОЙДЕНО ТЕСТІВ</span>
+          <span id="stat-tests-completed" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label label-caps">СЕРЕДНІЙ РЕЗУЛЬТАТ</span>
+          <span id="stat-avg-score" class="stat-value">0%</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label label-caps">ПОМИЛОК ДЛЯ ПОВТОРЕННЯ</span>
+          <span id="stat-mistakes-count" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label label-caps">ЗАГАЛЬНА БАЗА</span>
+          <span class="stat-value">585</span>
+        </div>
+      </div>
+
+      <div style="margin-top: var(--space-md); display: flex; gap: var(--space-md); flex-wrap: wrap;">
+        <button id="btn-start-exam-from-stats" class="btn-primary label-caps">РОЗПОЧАТИ НОВИЙ ІСПИТ (40 ПИТАНЬ)</button>
+        <button id="btn-reset-stats" class="btn-secondary label-caps btn-danger">СИНХРОНІЗУВАТИ / СКИНУТИ ДАНІ</button>
+      </div>
+    </section>
+
+    <!-- Keyboard Shortcuts Hint Footer -->
+    <footer style="text-align: center; color: var(--coffee-secondary); margin-top: var(--space-sm);">
+      <span class="label-caps" style="font-size: 0.75rem;">
+        КЛАВІШІ: [1, 2, 3, 4] ВАРІАНТИ ВІДПОВІДІ &bull; [ПРОБІЛ / →] ДАЛІ &bull; [←] НАЗАД
+      </span>
+    </footer>
+  </div>
+
+  <!-- Results Modal -->
+  <div id="results-modal" class="modal-overlay">
+    <div class="modal-content">
+      <div id="modal-status-badge" class="badge label-caps" style="display: inline-block; align-self: center; font-size: 1rem; padding: 6px 16px;">
+        РЕЗУЛЬТАТ ІСПИТУ
+      </div>
+      <h2 id="modal-score-title" class="headline-display">36 / 40</h2>
+      <p id="modal-score-subtitle" class="body-md">
+        Вітаємо! Ви успішно склали тестування на державну службу (потрібно мінімум 30 із 40 балів).
+      </p>
+
+      <div id="modal-section-breakdown" style="text-align: left; background-color: var(--coffee-neutral); padding: var(--space-md); border-radius: var(--rounded-md); border: 1px solid var(--coffee-border); font-size: 0.85rem;">
+        <!-- Filled dynamically -->
+      </div>
+
+      <div style="display: flex; gap: var(--space-sm); justify-content: center; flex-wrap: wrap;">
+        <button id="modal-btn-review" class="btn-secondary label-caps">РОЗІБРАТИ ПОМИЛКИ</button>
+        <button id="modal-btn-retry" class="btn-primary label-caps">СПРОБУВАТИ ЩЕ РАЗ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Embedded Question Data & Application Script -->
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
