@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Додаткові перевірки - Довідник з заповнення граф звітності</title>
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Link to the design stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <!-- Google Fonts for premium headers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: var(--spacing-lg);
+      transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: var(--color-accent-hover);
+      transform: translateX(-4px);
+    }
+
+    .page-content-card {
+      background-color: var(--surface-color);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      border: 1px solid rgba(203, 178, 156, var(--border-opacity));
+      box-shadow: 0 4px 20px var(--shadow-color);
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.85rem;
+      line-height: 1.3;
+      margin-bottom: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+      line-height: 1.6;
+    }
+
+    .callout-box {
+      background-color: rgba(139, 94, 60, 0.06);
+      border-left: 4px solid var(--color-accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--spacing-md) var(--spacing-lg);
+      margin: var(--spacing-md) 0 var(--spacing-xl) 0;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      line-height: 1.65;
+    }
+
+    .callout-box strong.callout-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--color-accent);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .section-label {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--color-accent);
+      margin-top: var(--spacing-lg);
+      margin-bottom: var(--spacing-md);
+      padding-bottom: var(--spacing-xs);
+      border-bottom: 2px solid rgba(203, 178, 156, 0.2);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    /* Action card link styled consistently with lectures.html */
+    .check-card-wrapper {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .check-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--spacing-md) var(--spacing-lg);
+      background-color: rgba(139, 94, 60, 0.08);
+      border: 1px solid rgba(203, 178, 156, 0.4);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-lg);
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      cursor: pointer;
+    }
+
+    .check-card:hover {
+      background-color: rgba(139, 94, 60, 0.15);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      border-color: var(--color-accent);
+    }
+
+    .check-card-content {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-md);
+      flex: 1;
+    }
+
+    .check-card-icon {
+      font-size: 1.8rem;
+      color: var(--color-accent);
+      min-width: 2.2rem;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .check-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, var(--color-accent) 0%, #A06D46 100%);
+      color: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .check-title {
+      display: block;
+      font-size: 1.12rem;
+      color: var(--color-accent);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .check-arrow {
+      color: var(--color-accent);
+      font-size: 1.1rem;
+      margin-left: var(--spacing-md);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .check-card:hover .check-arrow {
+      transform: translateX(4px);
+    }
+
+    /* Extended Modal Styles */
+    .modal-content.checks-modal-content {
+      max-width: 820px;
+      width: 92%;
+      max-height: 88vh;
+      border: 1px solid rgba(203, 178, 156, var(--border-opacity));
+    }
+
+    .modal-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--color-accent);
+      margin: 0;
+    }
+
+    .modal-guide-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .modal-guide-text a,
+    .modal-step-card a,
+    .modal-list a {
+      color: var(--color-accent);
+      font-weight: 600;
+      text-decoration: underline;
+      word-break: break-word;
+    }
+
+    .modal-guide-text a:hover,
+    .modal-step-card a:hover,
+    .modal-list a:hover {
+      color: var(--color-accent-hover);
+    }
+
+    .modal-subheading {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--text-primary);
+      margin: var(--spacing-sm) 0 4px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid rgba(203, 178, 156, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-subheading i {
+      color: var(--color-accent);
+    }
+
+    .modal-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-step-card {
+      background-color: rgba(139, 94, 60, 0.05);
+      border-left: 3px solid var(--color-accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .modal-step-card strong {
+      color: var(--text-primary);
+    }
+
+    .modal-list {
+      margin: 4px 0 6px 20px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .modal-list strong {
+      color: var(--text-primary);
+    }
+
+    .update-box {
+      background-color: rgba(217, 119, 6, 0.09);
+      border-left: 4px solid #D97706;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--spacing-md);
+      font-size: 0.93rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .update-box-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: #D97706;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .secondary-btn {
+      background-color: transparent;
+      color: var(--text-primary);
+      border: 1px solid rgba(203, 178, 156, 0.45);
+      padding: 9px 18px;
+      border-radius: var(--radius-md);
+      font-family: var(--font-family);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+      background-color: rgba(139, 94, 60, 0.08);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .check-card-icon {
+        display: none;
+      }
+      .modal-footer {
+        flex-wrap: wrap;
+      }
+    }
+
+    @media print {
+      .app-container > header,
+      .app-container > footer,
+      .back-link,
+      .modal-overlay {
+        display: none !important;
+      }
+      .page-content-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="header-title-link" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: var(--spacing-md);">
+        <i class="fas fa-coffee logo-icon"></i>
+        <div class="header-titles">
+          <h1>
+            <span class="desktop-title">Довідник граф звітності</span>
+            <span class="mobile-title">Довідник звітності</span>
+          </h1>
+        </div>
+      </a>
+      <div class="header-actions">
+        <!-- Theme Toggle Switcher -->
+        <div class="theme-switch-container" id="theme-toggle" title="Змінити тему оформлення">
+          <div class="theme-switch-option active" id="theme-dark-opt"><i class="fas fa-moon"></i></div>
+          <div class="theme-switch-option" id="theme-light-opt"><i class="fas fa-sun"></i></div>
+          <div class="theme-switch-slider"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="max-width: 1000px; margin: 0 auto; width: 100%; padding: var(--spacing-xl) var(--spacing-lg);">
+
+      <!-- Back Link -->
+      <a href="index.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Назад до головної
+      </a>
+
+      <!-- Page Card -->
+      <section class="page-content-card">
+        <h2 class="page-title">Додаткові перевірки</h2>
+        <p class="page-subtitle">Методичні та практичні інструменти моніторингу дотримання антикорупційного законодавства державними службовцями.</p>
+
+        <!-- Purpose Explanation -->
+        <div class="callout-box">
+          <strong class="callout-heading"><i class="fas fa-info-circle"></i> Призначення сторінки</strong>
+          Уповноважена особа (уповноважений підрозділ) з питань запобігання та виявлення корупції повинна проводити додаткові перевірки державних службовців, які прямо не передбачені функціональними обов’язками, але необхідність їх проведення виходить із вимог закону.
+        </div>
+
+        <div class="section-label">
+          <i class="fas fa-tasks"></i> Інструменти додаткових перевірок
+        </div>
+
+        <!-- Link opening the modal -->
+        <div class="check-card-wrapper">
+          <a href="#nazk-full-checks" id="open-nazk-checks-modal" class="check-card" role="button" aria-haspopup="dialog" aria-controls="nazk-checks-modal">
+            <div class="check-card-content">
+              <i class="fas fa-search-plus check-card-icon"></i>
+              <div>
+                <span class="check-badge"><i class="fas fa-clipboard-check"></i> Реєстр НАЗК • Щоквартальний контроль</span>
+                <strong class="check-title">Перевірка фактів проведення НАЗК повних перевірок</strong>
+                <span class="check-desc">Відкритий реєстр-таблиця «Повні перевірки декларацій» на порталі НАЗК: алгоритм доступу без КЕП, інструкція з пошуку й фільтрації, розшифрування колонок та щоквартальний регламент моніторингу.</span>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right check-arrow"></i>
+          </a>
+        </div>
+
+        <!-- Link opening the lobbying modal -->
+        <div class="check-card-wrapper">
+          <a href="#transparency-lobbying-check" id="open-lobbying-checks-modal" class="check-card" role="button" aria-haspopup="dialog" aria-controls="lobbying-checks-modal">
+            <div class="check-card-content">
+              <i class="fas fa-scale-balanced check-card-icon"></i>
+              <div>
+                <span class="check-badge"><i class="fas fa-landmark"></i> Реєстр прозорості НАЗК • Закон № 3606-IX</span>
+                <strong class="check-title">Перевірка в реєстрі прозорості щодо лобіювання</strong>
+                <span class="check-desc">Перевірка державних службовців і кандидатів на посади через публічну частину ІКС «Реєстр прозорості» НАЗК на наявність статусу суб’єкта лобіювання, верифікація витягів та алгоритм реагування.</span>
+              </div>
+            </div>
+            <i class="fas fa-chevron-right check-arrow"></i>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026. Засоби візуалізації розроблено на основі <strong>Exchanger Coffee Design System</strong>.<span id="visitor-counter"> <i class="fas fa-coffee" style="font-size: 0.85em;" title="Кава"></i></span></p>
+    </footer>
+  </div>
+
+  <!-- Modal Window -->
+  <div class="modal-overlay" id="nazk-checks-modal" role="dialog" aria-modal="true" aria-labelledby="nazk-modal-title" aria-hidden="true">
+    <div class="modal-content checks-modal-content">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <i class="fas fa-shield-alt" style="color: var(--color-accent); font-size: 1.2rem;"></i>
+          <h3 class="modal-title" id="nazk-modal-title">Перевірка фактів проведення НАЗК повних перевірок</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-nazk-checks-modal" aria-label="Закрити вікно">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-guide-text">
+          На офіційному вебсайті НАЗК у розділі «Результати діяльності НАЗК» (<a href="https://nazk.gov.ua/uk/category/monitoring-diyalnosti-nazk/" target="_blank" rel="noopener noreferrer">https://nazk.gov.ua/uk/category/monitoring-diyalnosti-nazk/</a>) функціонує відкритий реєстр-таблиця <strong>«Повні перевірки декларацій»</strong>, який дозволяє перевірити, чи проводилася або триває повна перевірка декларації щодо конкретного публічного службовця.
+        </p>
+
+        <h4 class="modal-subheading"><i class="fas fa-route"></i> Алгоритм доступу до функціоналу</h4>
+        <div class="modal-steps-list">
+          <div class="modal-step-card">
+            <strong>1. Перехід на портал НАЗК:</strong> Відкритий доступ без КЕП та авторизації. Відкрийте у браузері пряме посилання на розділ моніторингу: <a href="https://nazk.gov.ua/uk/category/monitoring-diyalnosti-nazk/" target="_blank" rel="noopener noreferrer">nazk.gov.ua/uk/category/monitoring-diyalnosti-nazk/</a> або перейдіть через головне меню сайту НАЗК: <em>Про НАЗК → Результати діяльності НАЗК</em>.
+          </div>
+          <div class="modal-step-card">
+            <strong>2. Вибір підрозділу повних перевірок:</strong> На сторінці перейдіть до вкладки або блоку «Повні перевірки декларацій» (прямий підрозділ — <a href="https://nazk.gov.ua/uk/category/povni-perevirky/" target="_blank" rel="noopener noreferrer">nazk.gov.ua/uk/category/povni-perevirky/</a>).
+          </div>
+          <div class="modal-step-card">
+            <strong>3. Застосування пошуку та фільтрів:</strong> Використайте рядок пошуку або фільтри над таблицею результатів (за ПІБ декларанта, звітним періодом, категорією посади або статусом перевірки).
+          </div>
+          <div class="modal-step-card">
+            <strong>4. Аналіз картки результатів та довідки:</strong> Перегляньте рядок таблиці щодо знайденої особи та завантажте PDF-файл у стовпці «Довідка про результати перевірки» (якщо перевірку завершено).
+          </div>
+        </div>
+
+        <h4 class="modal-subheading"><i class="fas fa-book-open"></i> Коротка інструкція користування</h4>
+        <p class="modal-guide-text">
+          <strong>Пошук працівника:</strong> Введіть у пошукове поле прізвище, ім'я та по батькові державного службовця (або ключове слово з назви органу/посади, наприклад, найменування управління чи відділу).
+        </p>
+        <p class="modal-guide-text"><strong>Налаштування параметрів відображення:</strong></p>
+        <ul class="modal-list">
+          <li>Відсортуйте записи (за ПІБ, спочатку нові, спочатку старі) або збільште кількість записів на сторінці для зручного перегляду.</li>
+          <li>За потреби відфільтруйте результати за звітним періодом (рік декларації), категорією посади (наприклад, «Особи, посади яких належать до посад державної служби категорії "А" або "Б"» або «Інші» для категорії «В») та результатом перевірки.</li>
+        </ul>
+
+        <p class="modal-guide-text"><strong>Розшифрування колонок таблиці:</strong></p>
+        <ul class="modal-list">
+          <li><strong>Статус перевірки:</strong> вказує поточний стан — <em>триває</em> (перевірка в процесі) або <em>завершено</em>.</li>
+          <li><strong>Довідка про результати перевірки:</strong> містить активне посилання для завантаження знеособленої довідки НАЗК (у разі судового оскарження додається примітка з номером судової справи).</li>
+          <li><strong>Результат перевірки:</strong> відображає висновок НАЗК (не встановлено порушень, встановлено неточні відомості, встановлено недостовірні відомості, встановлено ознаки неточності оцінки задекларованих активів).</li>
+          <li><strong>Вжиті заходи:</strong> фіксує реагування НАЗК у разі виявлення порушень (наприклад, направлення обґрунтованого висновку за ст. 366-2 КК України, ст. 368-5 КК України або складання протоколу за ч. 4 ст. 172-6 КУпАП).</li>
+        </ul>
+
+        <p class="modal-guide-text">
+          <strong>Автоматизований контроль (опційно):</strong> Для великого штату працівників у підрозділі «Дані в машиночитаному форматі» (або через Єдиний державний вебпортал відкритих даних <a href="https://data.gov.ua" target="_blank" rel="noopener noreferrer">data.gov.ua</a>) доступний набір відкритих даних із результатами повних перевірок для програмної звірки списків.
+        </p>
+
+        <div class="update-box">
+          <div class="update-box-title"><i class="fas fa-calendar-check"></i> Періодичність контролю уповноваженою особою</div>
+          <p style="margin: 0 0 8px 0;">
+            <strong>Обов'язковий регламент моніторингу:</strong> Уповноважена особа (уповноважений підрозділ) з питань запобігання та виявлення корупції повинна здійснювати перевірку всіх державних службовців установи на постійній основі з періодичністю <strong>1 раз на квартал</strong>.
+          </p>
+          <p style="margin: 0 0 6px 0;">Такий щоквартальний моніторинг дозволяє:</p>
+          <ul class="modal-list" style="margin-bottom: 0; color: var(--text-primary);">
+            <li>своєчасно виявляти факт початку або завершення повної перевірки щодо працівників установи;</li>
+            <li>контролювати виконання працівником обов'язку подати виправлену декларацію упродовж 10 днів після отримання довідки (у разі встановлення недостовірних чи неточних відомостей);</li>
+            <li>забезпечувати належний облік та реагування на вжиті НАЗК заходи (приписи, протоколи, обґрунтовані висновки) у межах внутрішньої антикорупційної роботи органу.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="https://nazk.gov.ua/uk/category/povni-perevirky/" target="_blank" rel="noopener noreferrer" class="secondary-btn">
+          <i class="fas fa-external-link-alt"></i> Відкрити реєстр НАЗК
+        </a>
+        <button type="button" class="primary-btn" id="footer-close-nazk-checks-modal">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lobbying Transparency Register Modal Window -->
+  <div class="modal-overlay" id="lobbying-checks-modal" role="dialog" aria-modal="true" aria-labelledby="lobbying-modal-title" aria-hidden="true">
+    <div class="modal-content checks-modal-content">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <i class="fas fa-scale-balanced" style="color: var(--color-accent); font-size: 1.2rem;"></i>
+          <h3 class="modal-title" id="lobbying-modal-title">Перевірка в реєстрі прозорості щодо лобіювання</h3>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-lobbying-checks-modal" aria-label="Закрити вікно">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-guide-text">
+          Відповідно до обмежень, встановлених Законом України «Про лобіювання» (№ 3606-IX), особам, уповноваженим на виконання функцій держави або місцевого самоврядування (зокрема державним службовцям), заборонено бути суб’єктами лобіювання під час проходження служби, а також протягом одного року з дня припинення відповідної діяльності. З метою запобігання порушенням вимог законодавства про лобіювання та антикорупційних обмежень уповноваженим підрозділам (уповноваженим особам) з питань запобігання та виявлення корупції необхідно забезпечити проведення періодичної перевірки державних службовців (зокрема під час призначення на посаду, в межах щорічної оцінки доброчесності або планових антикорупційних заходів) на предмет наявності у них статусу суб’єкта лобіювання.
+        </p>
+
+        <h4 class="modal-subheading"><i class="fas fa-route"></i> Алгоритм перевірки через публічну частину ІКС «Реєстр прозорості» НАЗК</h4>
+        <div class="modal-steps-list">
+          <div class="modal-step-card">
+            <strong>1. Перехід до публічної частини Реєстру.</strong> Відкрити офіційний вебпортал Реєстру прозорості НАЗК за посиланням <a href="https://transparency.nazk.gov.ua/home" target="_blank" rel="noopener noreferrer">https://transparency.nazk.gov.ua/home</a> та у верхньому навігаційному меню обрати розділ «Пошук» (відкритий доступ до якого не потребує авторизації в електронному кабінеті).
+          </div>
+          <div class="modal-step-card">
+            <strong>2. Пошук відомостей про особу.</strong> Ввести у пошуковий рядок прізвище, ім’я та по батькові державного службовця, щодо якого проводиться перевірка, та виконати пошук у переліку зареєстрованих суб’єктів лобіювання.
+          </div>
+          <div class="modal-step-card">
+            <strong>3. Аналіз результатів та статусу суб’єкта.</strong>
+            <ul class="modal-list">
+              <li>Якщо система не знаходить збігів, особа не зареєстрована у Реєстрі прозорості.</li>
+              <li>У разі виявлення збігу — відкрити картку суб’єкта лобіювання для ідентифікації особи та перевірки її поточного статусу. Згідно з класифікацією Реєстру прозорості, статус може бути «Діючий» або таким, що змінився протягом останнього року (зокрема призупинений чи припинений).</li>
+            </ul>
+          </div>
+          <div class="modal-step-card">
+            <strong>4. Оцінка дотримання законодавчих обмежень.</strong>
+            <ul class="modal-list">
+              <li>Наявність у чинного державного службовця статусу «Діючий» суб’єкт лобіювання є прямим порушенням встановленої законом заборони.</li>
+              <li>Якщо статус суб’єкта лобіювання було припинено/зупинено, перевірити дату зміни статусу: набуття статусу державного службовця особою, яка припинила діяльність із лобіювання, або наявність такого статусу в період служби потребує додаткової перевірки на предмет дотримання річного строку обмежень та відсутності конфлікту інтересів.</li>
+            </ul>
+          </div>
+          <div class="modal-step-card">
+            <strong>5. Перевірка наданих витягів (за потреби).</strong> Якщо державний службовець або кандидат на посаду надає витяг з Реєстру прозорості на підтвердження відсутності чи припинення статусу, уповноважена особа повинна верифікувати документ на головній сторінці Реєстру в блоці «Перевірка достовірності витягу» (кнопка «Перевірити») шляхом введення унікального ідентифікатора витягу.
+          </div>
+        </div>
+
+        <div class="update-box">
+          <div class="update-box-title"><i class="fas fa-clipboard-list"></i> 6. Фіксація результатів та реагування</div>
+          Зафіксувати результати перевірки у внутрішніх облікових документах уповноваженої особи. У разі виявлення ознак порушення обмежень (перебування чинного державного службовця у статусі суб’єкта лобіювання або здійснення лобістської діяльності всупереч забороні) — ініціювати службову перевірку та поінформувати керівника державної служби і Національне агентство з питань запобігання корупції.
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="https://transparency.nazk.gov.ua/home" target="_blank" rel="noopener noreferrer" class="secondary-btn">
+          <i class="fas fa-external-link-alt"></i> Відкрити Реєстр прозорості
+        </a>
+        <button type="button" class="primary-btn" id="footer-close-lobbying-checks-modal">Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-page theme control script -->
+  <script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const darkOpt = document.getElementById('theme-dark-opt');
+    const lightOpt = document.getElementById('theme-light-opt');
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.body.classList.add('light-theme');
+        darkOpt.classList.remove('active');
+        lightOpt.classList.add('active');
+      } else {
+        document.body.classList.remove('light-theme');
+        darkOpt.classList.add('active');
+        lightOpt.classList.remove('active');
+      }
+      localStorage.setItem('coffee-theme', theme);
+    }
+
+    const storedTheme = localStorage.getItem('coffee-theme') || 'dark';
+    applyTheme(storedTheme);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+      applyTheme(currentTheme);
+    });
+  </script>
+
+  <!-- Modal control script -->
+  <script>
+    (function() {
+      function setupModal(openId, overlayId, closeId, footerCloseId, hash) {
+        const openBtn = document.getElementById(openId);
+        const modalOverlay = document.getElementById(overlayId);
+        const closeBtn = document.getElementById(closeId);
+        const footerCloseBtn = document.getElementById(footerCloseId);
+
+        if (!openBtn || !modalOverlay) return;
+
+        function openModal() {
+          modalOverlay.classList.add('show');
+          modalOverlay.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+          modalOverlay.classList.remove('show');
+          modalOverlay.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        }
+
+        openBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          openModal();
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (footerCloseBtn) footerCloseBtn.addEventListener('click', closeModal);
+
+        modalOverlay.addEventListener('click', function(e) {
+          if (e.target === modalOverlay) {
+            closeModal();
+          }
+        });
+
+        document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && modalOverlay.classList.contains('show')) {
+            closeModal();
+          }
+        });
+
+        if (hash && window.location.hash === hash) {
+          openModal();
+        }
+      }
+
+      setupModal(
+        'open-nazk-checks-modal',
+        'nazk-checks-modal',
+        'close-nazk-checks-modal',
+        'footer-close-nazk-checks-modal',
+        '#nazk-full-checks'
+      );
+
+      setupModal(
+        'open-lobbying-checks-modal',
+        'lobbying-checks-modal',
+        'close-lobbying-checks-modal',
+        'footer-close-lobbying-checks-modal',
+        '#transparency-lobbying-check'
+      );
+    })();
+  </script>
+
+  <!-- Visitor Counter Script -->
+  <script>
+    (function() {
+      const counterSpan = document.getElementById('visitor-counter');
+      if (counterSpan) {
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/wiki.lexis.blog')
+          .then(response => response.json())
+          .then(data => {
+            if (data && data.value !== undefined) {
+              counterSpan.textContent = ' ' + data.value;
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
