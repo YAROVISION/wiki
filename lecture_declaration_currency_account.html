@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Позапланова лекція: Порядок заповнення та подання декларації й інформування НАЗК про відкриття валютного рахунка - Довідник з заповнення граф звітності</title>
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Link to the design stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <!-- Google Fonts for premium headers -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: 600;
+      margin-bottom: var(--spacing-lg);
+      transition: all 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: var(--color-accent-hover);
+      transform: translateX(-4px);
+    }
+
+    .page-content-card {
+      background-color: var(--surface-color);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      border: 1px solid rgba(203, 178, 156, var(--border-opacity));
+      box-shadow: 0 4px 20px var(--shadow-color);
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      line-height: 1.3;
+      margin-bottom: var(--spacing-sm);
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xl);
+      line-height: 1.6;
+    }
+
+    .instruction-section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--color-accent);
+      margin-top: var(--spacing-xl);
+      margin-bottom: var(--spacing-md);
+      padding-bottom: var(--spacing-xs);
+      border-bottom: 2px solid rgba(203, 178, 156, 0.2);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .subsection-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-top: var(--spacing-lg);
+      margin-bottom: var(--spacing-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .text-paragraph {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: var(--spacing-md);
+      text-align: justify;
+    }
+
+    .list-item {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--spacing-sm);
+      margin-left: var(--spacing-lg);
+    }
+
+    .callout-box {
+      background-color: rgba(139, 94, 60, 0.05);
+      border-left: 4px solid var(--color-accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--spacing-md) var(--spacing-lg);
+      margin: var(--spacing-md) 0;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .update-box {
+      background-color: rgba(217, 119, 6, 0.08);
+      border-left: 4px solid #D97706;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      padding: var(--spacing-md) var(--spacing-lg);
+      margin: var(--spacing-md) 0;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .update-box-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: #D97706;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .new-badge {
+      background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .print-btn-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--spacing-md);
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+    }
+
+    .print-btn {
+      background-color: var(--color-accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 10px 20px;
+      border-radius: var(--radius-md);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(139, 94, 60, 0.2);
+    }
+
+    .print-btn:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(139, 94, 60, 0.3);
+    }
+
+    .print-btn:active {
+      transform: translateY(0);
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--spacing-md);
+      margin: var(--spacing-md) 0 var(--spacing-lg) 0;
+    }
+
+    .flow-card {
+      background: rgba(139, 94, 60, 0.04);
+      border: 1px solid rgba(203, 178, 156, 0.3);
+      border-radius: var(--radius-md);
+      padding: var(--spacing-md);
+      transition: all 0.3s ease;
+    }
+
+    .flow-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    .flow-card-num {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--color-accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .flow-card-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .table-view-container {
+      overflow-x: auto;
+      margin: var(--spacing-md) 0 var(--spacing-lg) 0;
+    }
+
+    table.columns-table td, table.columns-table th {
+      vertical-align: top;
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    table.columns-table th {
+      font-size: 0.82rem;
+      color: var(--color-accent);
+    }
+
+    .table-caption {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: -8px;
+      margin-bottom: var(--spacing-md);
+      text-align: center;
+      font-style: italic;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      @page {
+        size: A4;
+        margin: 20mm 15mm 20mm 15mm;
+      }
+
+      body {
+        background-color: #ffffff !important;
+        background-image: none !important;
+        color: #111111 !important;
+        font-family: 'Times New Roman', Times, serif !important;
+        font-size: 12pt !important;
+        line-height: 1.5 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .app-container {
+        display: block !important;
+        min-height: auto !important;
+      }
+
+      .app-container > header,
+      .app-container > footer,
+      .back-link,
+      .print-btn-container {
+        display: none !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+
+      .page-content-card {
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        animation: none !important;
+      }
+
+      .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 25px;
+        border-bottom: 2px solid #1a365d;
+        padding-bottom: 12px;
+      }
+
+      .print-header .title {
+        font-size: 16pt;
+        font-weight: bold;
+        text-transform: uppercase;
+        color: #1a365d;
+        margin: 0 0 8px 0;
+        letter-spacing: 0.5px;
+      }
+
+      .print-header .subtitle {
+        font-size: 11pt;
+        font-style: italic;
+        color: #4a5568;
+        margin: 0;
+      }
+
+      .page-title, .page-subtitle, .new-badge {
+        display: none !important;
+      }
+
+      .instruction-section-title {
+        font-size: 13pt !important;
+        font-weight: bold !important;
+        color: #1a365d !important;
+        background-color: #edf2f7 !important;
+        padding: 6px 10px !important;
+        margin-top: 18px !important;
+        margin-bottom: 10px !important;
+        border-left: 4px solid #2b6cb0 !important;
+        border-bottom: none !important;
+        page-break-after: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .subsection-title {
+        font-size: 12pt !important;
+        font-weight: bold !important;
+        color: #111111 !important;
+        margin-top: 12px !important;
+        page-break-after: avoid;
+      }
+
+      .text-paragraph {
+        font-size: 11pt !important;
+        color: #2d3748 !important;
+        margin-bottom: 10px !important;
+        text-align: justify !important;
+      }
+
+      .list-item {
+        font-size: 11pt !important;
+        color: #2d3748 !important;
+        margin-bottom: 6px !important;
+        margin-left: 15px !important;
+      }
+
+      .callout-box, .update-box, .flow-card {
+        background-color: #f7fafc !important;
+        border: 1px solid #cbd5e0 !important;
+        border-left: 3px solid #4a5568 !important;
+        padding: 8px 12px !important;
+        margin: 10px 0 !important;
+        font-size: 10.5pt !important;
+        color: #1a202c !important;
+        page-break-inside: avoid;
+      }
+
+      .flow-grid {
+        display: block !important;
+      }
+
+      .table-view-container {
+        overflow: visible !important;
+        box-shadow: none !important;
+      }
+
+      table.columns-table {
+        min-width: 100% !important;
+        font-size: 10pt !important;
+      }
+
+      table.columns-table tr {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="header-title-link" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: var(--spacing-md);">
+        <i class="fas fa-coffee logo-icon"></i>
+        <div class="header-titles">
+          <h1>
+            <span class="desktop-title">Довідник граф звітності</span>
+            <span class="mobile-title">Довідник звітності</span>
+          </h1>
+        </div>
+      </a>
+      <div class="header-actions">
+        <!-- Theme Toggle Switcher -->
+        <div class="theme-switch-container" id="theme-toggle" title="Змінити тему оформлення">
+          <div class="theme-switch-option active" id="theme-dark-opt"><i class="fas fa-moon"></i></div>
+          <div class="theme-switch-option" id="theme-light-opt"><i class="fas fa-sun"></i></div>
+          <div class="theme-switch-slider"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main style="max-width: 1000px; margin: 0 auto; width: 100%; padding: var(--spacing-xl) var(--spacing-lg);">
+
+      <!-- Back Link -->
+      <a href="lectures.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> Назад до списку лекцій
+      </a>
+
+      <!-- Print-only Header -->
+      <div class="print-header" style="display: none;">
+        <h1 class="title">ПОЗАПЛАНОВА ЛЕКЦІЯ: ПОРЯДОК ЗАПОВНЕННЯ ТА ПОДАННЯ ДЕКЛАРАЦІЇ Й ІНФОРМУВАННЯ НАЗК ПРО ВІДКРИТТЯ ВАЛЮТНОГО РАХУНКА</h1>
+        <p class="subtitle">Матеріали навчання для державних службовців з питань запобігання та виявлення корупції</p>
+      </div>
+
+      <!-- Page Card -->
+      <section class="page-content-card">
+        <span class="new-badge"><i class="fas fa-star"></i> Позапланова</span>
+        <h2 class="page-title">ПОЗАПЛАНОВА ЛЕКЦІЯ<br><span style="font-size: 1.35rem; font-weight: 600;">Порядок заповнення та подання декларації й інформування НАЗК про відкриття валютного рахунка</span></h2>
+        <p class="page-subtitle">Практичний алгоритм дій державного службовця під час кампаній електронного декларування (Порядок НАЗК № 252/23) та в разі відкриття валютного рахунка в установі банку-нерезидента (Порядок НАЗК № 451/21).</p>
+
+        <!-- Print Button -->
+        <div class="print-btn-container">
+          <span style="font-size: 0.9rem; color: var(--text-secondary);"><i class="fas fa-file-contract"></i> Позапланова лекція • Фінансовий контроль</span>
+          <button class="print-btn" onclick="window.print()">
+            <i class="fas fa-print"></i> Роздрукувати / Зберегти PDF
+          </button>
+        </div>
+
+        <!-- Plan -->
+        <div class="callout-box" style="margin-bottom: var(--spacing-lg);">
+          <strong><i class="fas fa-list-ol"></i> Зміст лекції:</strong>
+          <div style="margin-top: 8px; line-height: 1.65;">
+            1. <strong>Вступ до заняття:</strong> мета, нормативна база та ключові поняття фінансового контролю.<br>
+            2. <strong>Архітектура декларування:</strong> види декларацій, строки подання та виправлення помилок.<br>
+            3. <strong>Загальні правила заповнення:</strong> від строків користування та посад високого ризику до математичного округлення.<br>
+            4. <strong>Путівник по розділах декларації:</strong> суб’єкт, сім’я та майново-корпоративні активи (розділи 1–10).<br>
+            5. <strong>Фінансовий блок декларації:</strong> доходи, активи, зобов’язання, видатки та позаслужбова діяльність (розділи 11–16).<br>
+            6. <strong>Спеціальний обов’язок:</strong> інформування НАЗК про відкриття валютного рахунка в банку-нерезиденті.<br>
+            7. <strong>Підсумки заняття та запитання для закріплення матеріалу.</strong>
+          </div>
+        </div>
+
+        <!-- Section 1 -->
+        <div class="instruction-section-title">
+          <i class="fas fa-book-open"></i> 1. Вступ до заняття: мета, нормативна база та ключові поняття фінансового контролю
+        </div>
+
+        <p class="text-paragraph">
+          Заняття присвячене двом взаємопов’язаним механізмам фінансового контролю, які визначають обов’язки осіб, уповноважених на виконання функцій держави або місцевого самоврядування. Мета лекції — сформувати чіткий практичний алгоритм дій державного службовця як під час щорічної чи інших кампаній декларування, так і в ситуації відкриття валютного рахунка за кордоном.
+        </p>
+
+        <p class="text-paragraph">
+          Правову основу теми становлять два нормативно-правові акти Національного агентства з питань запобігання корупції (НАЗК):
+        </p>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-file-signature"></i> Наказ НАЗК № 252/23</div>
+            <div class="flow-card-title">Порядок заповнення та подання декларації</div>
+            <div class="flow-card-desc">
+              Затверджений наказом НАЗК від <strong>08 листопада 2023 року № 252/23</strong>. Регламентує процедуру заповнення та подання до Єдиного державного реєстру декларацій (далі — <strong>Реєстр</strong>) декларацій, передбачених <strong>статтею 45</strong> Закону України «Про запобігання корупції» (далі — <strong>Закон</strong>).
+            </div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-university"></i> Наказ НАЗК № 451/21</div>
+            <div class="flow-card-title">Порядок інформування про відкриття валютного рахунка</div>
+            <div class="flow-card-desc">
+              Затверджений наказом НАЗК від <strong>23 липня 2021 року № 451/21</strong> (зареєстрований у Мін’юсті 29 липня 2021 року за № 989/36611, чинний з 01 грудня 2021 року). Прийнятий на виконання <strong>п. 5 ч. 1 ст. 12</strong>, <strong>ч. 1 та ч. 5 ст. 52 Закону</strong> та замінив рішення НАЗК від 06 вересня 2016 року № 20.
+            </div>
+          </div>
+        </div>
+
+        <p class="text-paragraph">
+          Перед переходом до процедур доцільно закріпити базову термінологію, яку використовують обидва порядки, аби уникнути плутанини під час заповнення електронних форм у Реєстрі.
+        </p>
+
+        <!-- Table 1 -->
+        <div class="table-view-container">
+          <table class="columns-table">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Термін</th>
+                <th style="width: 72%;">Визначення згідно з нормативними актами НАЗК</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Діяльність</strong></td>
+                <td>Діяльність, пов’язана з виконанням функцій держави або місцевого самоврядування, чи інша діяльність, визначена у підпунктах «а», «в» — «ґ» пункту 2 частини першої статті 3 Закону.</td>
+              </tr>
+              <tr>
+                <td><strong>Об’єкт декларування</strong></td>
+                <td>Об’єкт, відомості про який підлягають відображенню в декларації відповідно до статті 46 Закону.</td>
+              </tr>
+              <tr>
+                <td><strong>Персональний електронний кабінет</strong></td>
+                <td>Індивідуальна персоніфікована вебсторінка суб’єкта декларування в Реєстрі, через яку подаються електронні документи, здійснюється обмін повідомленнями тощо.</td>
+              </tr>
+              <tr>
+                <td><strong>ПМ (прожитковий мінімум)</strong></td>
+                <td>Прожитковий мінімум, встановлений для працездатних осіб станом на <strong>01 січня звітного року</strong>. Від цього показника розраховуються всі порогові значення у декларації.</td>
+              </tr>
+              <tr>
+                <td><strong>Валютний рахунок</strong></td>
+                <td>Будь-який рахунок суб’єкта декларування або члена його сім’ї, відкритий в установі банку-нерезидента в будь-якій валюті.</td>
+              </tr>
+              <tr>
+                <td><strong>Установа банку-нерезидента</strong></td>
+                <td>Юридична особа — нерезидент будь-якої організаційно-правової форми, яка є банком, а також її відокремлені підрозділи (філії, відділення), створені та діючі за законодавством іноземної держави із місцезнаходженням за межами України.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Таблиця 1. Базовий понятійний апарат фінансового контролю (Порядки НАЗК № 252/23 та № 451/21)</p>
+
+        <p class="text-paragraph">
+          Таким чином, ключовим каналом комунікації з державою як при поданні декларацій, так і при повідомленні про закордонний рахунок виступає персональний електронний кабінет у Реєстрі.
+        </p>
+
+        <!-- Section 2 -->
+        <div class="instruction-section-title">
+          <i class="fas fa-sitemap"></i> 2. Архітектура декларування: види декларацій, строки подання та виправлення помилок
+        </div>
+
+        <div class="callout-box">
+          <strong><i class="fas fa-user-check"></i> Головне правило подання:</strong><br>
+          Декларація заповнюється і подається <strong>особисто</strong> суб’єктом декларування в електронній формі після автентифікації у персональному електронному кабінеті — незалежно від того, перебуває особа в Україні чи за кордоном. Паперова копія (як первинної, так і виправленої декларації) до НАЗК не подається.
+        </div>
+
+        <p class="text-paragraph">
+          Порядок № 252/23 виокремлює три основні види декларацій залежно від службової ситуації суб’єкта декларування.
+        </p>
+
+        <!-- Table 2 -->
+        <div class="table-view-container">
+          <table class="columns-table">
+            <thead>
+              <tr>
+                <th style="width: 18%;">Вид декларації</th>
+                <th style="width: 12%;">Підстава за Законом</th>
+                <th style="width: 18%;">Строк подання</th>
+                <th style="width: 22%;">Звітний період і дата актуальності даних</th>
+                <th style="width: 30%;">Особливі умови та винятки</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Щорічна декларація</strong><br><span style="font-size: 0.85em; color: var(--text-secondary);">(щороку та після припинення діяльності / після звільнення)</span></td>
+                <td>ч. 1 ст. 45, абз. 2 ч. 2 ст. 45</td>
+                <td>З 00:00 <strong>01 січня</strong> до 00:00 <strong>01 квітня</strong> року, наступного за звітним.</td>
+                <td>Звітний рік (01 січня — 31 грудня включно), дані актуальні станом на <strong>31 грудня</strong> звітного року.</td>
+                <td>При поновленні на роботі за рішенням суду після закінчення періоду декларування подається до 01 квітня року, наступного за роком поновлення; якщо поновлення відбулося до завершення періоду — подається за минулий рік. За період вимушеного прогулу щорічна декларація не подається. Якщо особа знову розпочала діяльність до закінчення строку подання щорічної декларації, вона подає її як особа, яка продовжує діяльність (декларація після звільнення не подається).</td>
+              </tr>
+              <tr>
+                <td><strong>Декларація при звільненні</strong></td>
+                <td>абз. 1 ч. 2 ст. 45</td>
+                <td>Протягом <strong>30 днів</strong> з дня припинення діяльності.</td>
+                <td>Період, не охоплений раніше поданими деклараціями (окрім декларації кандидата), станом на <strong>останній день</strong> здійснення діяльності.</td>
+                <td>Не подається, якщо особа припинила діяльність на одній посаді, але продовжує її на іншій, або упродовж 30 днів знову розпочала діяльність. Втрата статусу суб’єкта через зміну закону чи статусу юрособи публічного права не вважається припиненням діяльності й не вимагає подання жодної декларації.</td>
+              </tr>
+              <tr>
+                <td><strong>Декларація кандидата на посаду</strong></td>
+                <td>ч. 3 ст. 45</td>
+                <td><strong>До призначення</strong> або обрання на посаду (якщо інше не встановлено законом).</td>
+                <td>Звітний рік (01 січня — 31 грудня включно), що передує року подання заяви на зайняття посади, станом на <strong>31 грудня</strong>.</td>
+                <td>Не подається, якщо особа вже подала щорічну декларацію за минулий рік. У декларації кандидата не відображаються відомості про видатки та інші правочини, вчинені у звітному періоді.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Таблиця 2. Порівняльна характеристика видів декларацій за Порядком № 252/23</p>
+
+        <div class="subsection-title">
+          <i class="fas fa-shoe-prints"></i> Послідовність дій під час подання декларації в Реєстрі
+        </div>
+
+        <div class="list-item"><strong>1. Підтвердження ознайомлення з Порядком:</strong> до початку заповнення суб’єкт декларування проставляє відповідну відмітку.</div>
+        <div class="list-item"><strong>2. Заповнення та попередня перевірка:</strong> після внесення даних у всі потрібні розділи система дає змогу перевірити повноту та достовірність інформації.</div>
+        <div class="list-item"><strong>3. Підтвердження відповідальності:</strong> перед підписанням відміткою підтверджується достовірність і повнота відомостей, а також ознайомлення з попередженням про відповідальність за подання недостовірних даних.</div>
+        <div class="list-item"><strong>4. Електронний підпис:</strong> накладання особистого кваліфікованого електронного підпису (<strong>КЕП</strong>) або удосконаленого електронного підпису (<strong>УЕП</strong>).</div>
+        <div class="list-item"><strong>5. Отримання підтвердження:</strong> факт подання засвідчується повідомленням у персональному електронному кабінеті та на електронну пошту, зазначену в кабінеті.</div>
+
+        <div class="subsection-title">
+          <i class="fas fa-edit"></i> Механізм виправлення помилок: два режими подання виправленої декларації
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-clock"></i> Режим 1: За власною ініціативою</div>
+            <div class="flow-card-desc">
+              Суб’єкт декларування може <strong>одноразово</strong> подати виправлену декларацію упродовж <strong>30 днів</strong> після дня подання первинної декларації.
+            </div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-gavel"></i> Режим 2: Після завершення 30-денного строку</div>
+            <div class="flow-card-desc">
+              Застосовується у разі притягнення до відповідальності за неподання, виявлення недостовірних відомостей за рішенням суду, що набрало законної сили, або за підсумками повної перевірки чи контролю повноти заповнення. Строк подання — <strong>10 днів</strong> після відкриття доступу НАЗК і повідомлення в кабінеті. За наявності рішення суду суб’єкт попередньо подає до НАЗК письмову заяву.
+            </div>
+          </div>
+        </div>
+
+        <p class="text-paragraph">
+          Відлік <strong>10-денного строку</strong> стартує з дня, наступного за днем надсилання до персонального електронного кабінету повідомлення про результати повної перевірки / контролю повноти або повідомлення про результати розгляду заяви суб’єкта декларування.
+        </p>
+
+        <!-- Section 3 -->
+        <div class="instruction-section-title">
+          <i class="fas fa-sliders"></i> 3. Загальні правила заповнення: від строків користування та посад високого ризику до математичного округлення
+        </div>
+
+        <p class="text-paragraph">
+          Розділ III Порядку № 252/23 задає наскрізні правила для всієї форми. Перед заповненням кожного розділу (крім розділу 1 та розділу 2.1) потрібно обрати позначку: <em>«Наявна інформація для декларування у цьому розділі»</em> або <em>«Відсутня інформація для декларування у цьому розділі»</em>. Об’єкти декларуються незалежно від їх місцезнаходження (в Україні чи за її межами) на підставі підтвердних документів (право власності, дата набуття, характеристики, кількість, вартість тощо).
+        </p>
+
+        <div class="callout-box">
+          <strong><i class="fas fa-calendar-check"></i> Правило фіксації об’єктів у володінні або користуванні:</strong><br>
+          Об’єкти у володінні чи користуванні суб’єкта декларування або членів його сім’ї відображаються, якщо вони перебували у володінні/користуванні <strong>станом на останній день звітного періоду</strong> — за умови, що таке право виникло <strong>не менше ніж за 30 днів</strong> до останнього дня звітного періоду — <strong>АБО</strong> якщо об’єкт перебував у володінні чи користуванні <strong>не менше половини днів</strong> звітного періоду.
+        </div>
+
+        <div class="update-box">
+          <div class="update-box-title"><i class="fas fa-exclamation-circle"></i> Особливе правило для відповідальних посад та посад високого ризику</div>
+          Суб’єкти, які займають відповідальне й особливо відповідальне становище або посади з високим рівнем корупційних ризиків, декларують також майно третьої особи (за п.п. 2–8 ч. 1 ст. 46 Закону), якщо суб’єкт або член сім’ї отримує/має право на дохід від нього чи може прямо або опосередковано вчиняти щодо нього дії, тотожні праву розпорядження. Це правило діє <strong>незалежно від тривалості володіння чи користування</strong>.<br>
+          <strong>Виняток:</strong> не декларуються об’єкти у власності юрособи, кінцевим бенефіціарним власником (контролером) якої є суб’єкт чи член його сім’ї, якщо головне призначення цих об’єктів — господарська діяльність такої юрособи (промислове обладнання, спецтехніка тощо).
+        </div>
+
+        <div class="callout-box">
+          <strong><i class="fas fa-user-slash"></i> Якщо член сім’ї відмовляється надати інформацію:</strong><br>
+          Суб’єкт декларування зобов’язаний обрати позначку <strong>«Член сім’ї не надав інформацію»</strong> та вказати всю відому йому інформацію про цього члена сім’ї й об’єкти декларування, що належать йому на будь-якому праві.
+        </div>
+
+        <div class="subsection-title">
+          <i class="fas fa-key"></i> Правила щодо типів права на майно та даних про третіх осіб
+        </div>
+
+        <div class="list-item">• <strong>Спільна власність або різні типи права:</strong> об’єкт вноситься до розділу <strong>один раз</strong> із зазначенням типу права окремо для суб’єкта декларування, членів сім’ї та третіх осіб.</div>
+        <div class="list-item">• <strong>Спільна сумісна власність:</strong> зазначаються дані про всіх співвласників об’єкта та тип права кожного з них.</div>
+        <div class="list-item">• <strong>Спільна часткова власність:</strong> обов’язково вказуються частки кожного співвласника у власності (у відсотках).</div>
+        <div class="list-item">• <strong>Право користування:</strong> подаються ідентифікаційні дані про власника майна (громадянина України, іноземця, українську чи іноземну юридичну особу: ПІБ, дата народження, РНОКПП, адреси або код ЄДРПОУ, найменування і місцезнаходження українською та англійською мовами).</div>
+        <div class="list-item">• <strong>Дата набуття права:</strong> якщо об’єкт належить на праві власності суб’єкту та водночас перебуває у володінні/користуванні членів сім’ї (або навпаки), у полі «Дата набуття права» вказується саме <strong>дата набуття права власності</strong>.</div>
+
+        <div class="subsection-title">
+          <i class="fas fa-calculator"></i> Правила математичного округлення числових показників
+        </div>
+
+        <!-- Table 3 -->
+        <div class="table-view-container">
+          <table class="columns-table">
+            <thead>
+              <tr>
+                <th style="width: 48%;">Показники, що НЕ округлюються (зазначаються точно)</th>
+                <th style="width: 52%;">Показники, що округлюються до 1 (одиниці)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Площа об’єктів нерухомості в розділі 3 (відповідно до правовстановлюючих документів).</td>
+                <td>Вартість об’єктів декларування у розділах 3 (нерухомість), 5 (цінне рухоме майно) та 6 (транспортні засоби).</td>
+              </tr>
+              <tr>
+                <td>Номінальна вартість одного цінного папера в розділі 7.</td>
+                <td>Вартість криптовалюти та інших об’єктів у розділі 10 «Нематеріальні активи».</td>
+              </tr>
+              <tr>
+                <td>Вартість частки у статутному (складеному) капіталі в розділі 8 (у грошовому й відсотковому вираженні).</td>
+                <td>Грошові показники в розділах 11 «Доходи, у тому числі подарунки», 12 «Грошові активи», 13 «Фінансові зобов’язання» та 14 «Видатки та правочини суб’єкта декларування».</td>
+              </tr>
+              <tr>
+                <td>Кількість криптовалюти в розділі 10.</td>
+                <td>Усі зазначені показники округлюються до найближчого цілого за правилами математики (перша відкинута цифра менша за 5 — без змін; більша за 5 — збільшується на 1; дорівнює 5 — допустимий кожен із варіантів).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Таблиця 3. Правила точного зазначення та математичного округлення показників у декларації</p>
+
+        <p class="text-paragraph">
+          Застосування наведених загальних вимог дає змогу коректно заповнити кожен із шістнадцяти розділів електронної декларації.
+        </p>
+
+        <!-- Section 4 -->
+        <div class="instruction-section-title">
+          <i class="fas fa-compass"></i> 4. Путівник по розділах декларації: суб’єкт, сім’я та майново-корпоративні активи (розділи 1–10)
+        </div>
+
+        <div class="subsection-title">
+          <i class="fas fa-id-card"></i> Ідентифікація та статус (розділи 1, 2.1, 2.2)
+        </div>
+
+        <div class="list-item">
+          • <strong>Розділ 1 «Вид декларації та звітний період»:</strong> обирається тип декларації та період. При поданні щорічної декларації додатково вказується статус: <em>«я продовжую виконувати функції держави або місцевого самоврядування»</em> або <em>«я припинив(ла) виконувати функції держави або місцевого самоврядування (після звільнення)»</em>. У виправленій щорічній декларації цю позначку можна змінити, натомість сам звітний період змінюється лише при поданні виправленої декларації «при звільненні».
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 2.1 «Інформація про суб’єкта декларування»:</strong> вносяться ПІБ (за наявності), дата народження, РНОКПП, реквізити паспорта громадянина України, УНЗР (за наявності), зареєстроване місце проживання на кінець звітного періоду та місце фактичного проживання чи адреса для листування на дату подання. У разі зміни ПІБ у звітному періоді попереднє ПІБ зазначається додатково. Якщо адреси збігаються, використовуються відповідні позначки (<em>«Збігається з місцем фактичного проживання»</em>, <em>«це адреса місця фактичного проживання»</em>). За наявності іноземних документів ідентифікації обирається позначка «Дані наявні» із внесенням латиницею ПІБ, країни видачі, типу й реквізитів документа, іноземного ідентифікаційного номера (або «Не застосовується») та всіх варіантів написання ПІБ не українською мовою. У блоці про місце роботи/служби на кінець звітного періоду зазначаються код ЄДРПОУ, найменування органу, посада, тип, категорія та належність до відповідальних посад, посад із високим рівнем корупційних ризиків і національних публічних діячів. Якщо особа обіймає дві та більше посад, вказується посада, яка належить до відповідальних або пов’язаних із високим рівнем корупційних ризиків.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 2.2 «Інформація про членів сім’ї суб’єкта декларування»:</strong> подаються відомості про всіх членів сім’ї незалежно від громадянства й країни проживання (ПІБ, дата народження, РНОКПП за наявності, паспорт або свідоцтво про народження, УНЗР за наявності, зареєстроване місце проживання, родинний чи інший зв’язок). Якщо член сім’ї не є громадянином України, адреса реєстрації наводиться українською та англійською мовами, а дані іноземних документів ідентифікації — латиницею.
+        </div>
+
+        <div class="subsection-title">
+          <i class="fas fa-building"></i> Майно, корпоративні права та нематеріальні активи (розділи 3–10)
+        </div>
+
+        <div class="list-item">
+          • <strong>Розділ 3 «Об’єкти нерухомості»:</strong> вносяться об’єкти суб’єкта й членів сім’ї у приватній (зокрема спільній) власності, оренді чи на іншому праві користування незалежно від форми правочину. Фіксуються вид об’єкта, загальна площа (м²), кадастровий/реєстраційний номер, дата набуття права, місцезнаходження, вартість на дату набуття або за останньою грошовою оцінкою, тип права та власник.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 4 «Об’єкти незавершеного будівництва»:</strong> включає об’єкти (у тому числі не прийняті в експлуатацію або без зареєстрованого права власності), які: а) належать на праві власності за ЦК України; б) розташовані на земельних ділянках суб’єкта чи членів сім’ї; в) повністю або частково збудовані з їхніх матеріалів чи за їхні кошти; г) мають інший зв’язок із ними. Для закордонних об’єктів країна, адреса та поштовий індекс вказуються англійською й українською мовами.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 5 «Цінне рухоме майно (крім транспортних засобів)»:</strong> декларуються об’єкти вартістю <strong>понад 100 ПМ</strong>. Якщо майно набуте до подання суб’єктом першої електронної декларації, проставляється відповідна позначка — лише тоді вартість і дату набуття права можна не зазначати.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 6 «Транспортні засоби»:</strong> відображаються транспортні засоби та самохідні машини і механізми <strong>незалежно від вартості</strong>, із зазначенням марки, моделі, року випуску та ідентифікаційного номера (VIN-коду, номера шасі, кузова, рами — за наявності).
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 7 «Цінні папери»:</strong> акції, облігації, чеки, сертифікати, векселі (вид, емітент, кількість, номінальна вартість одного папера). У разі передання в управління іншій особі обов’язково вказуються дані управителя. Якщо пакет паперів одного виду й емітента набуто за кількома правочинами, датою набуття права є <strong>дата останнього правочину</strong>.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 8 «Корпоративні права»:</strong> частки у статутному (складеному) капіталі юросіб в Україні (код ЄДРПОУ, назва, організаційно-правова форма, розмір частки у грошовому та відсотковому вираженні) та за кордоном (країна, ідентифікаційний код, найменування й місцезнаходження англійською та українською мовами), а також факт передачі прав в управління іншій особі.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 9 «Юридичні особи, трасти або інші подібні правові утворення, кінцевим бенефіціарним власником яких є суб’єкт декларування або члени його сім’ї»:</strong> наводяться ідентифікаційні відомості про такі українські чи іноземні утворення та особу бенефіціара.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 10 «Нематеріальні активи»:</strong> охоплює об’єкти права інтелектуальної власності, які мають грошову оцінку, а також <strong>криптовалюту</strong>. Для криптовалюти обов’язкові: вид об’єкта, ідентифікатор у системі обігу віртуальних активів, кількість, вартість, дата набуття, постачальник відповідних послуг та власник.
+        </div>
+
+        <p class="text-paragraph">
+          Після фіксації активів у розділах 3–10 структура декларації переходить до руху коштів, фінансових зобов’язань, видатків та позаслужбової активності.
+        </p>
+
+        <!-- Section 5 -->
+        <div class="instruction-section-title">
+          <i class="fas fa-wallet"></i> 5. Фінансовий блок декларації: доходи, активи, зобов’язання, видатки та позаслужбова діяльність (розділи 11–16)
+        </div>
+
+        <div class="subsection-title">
+          <i class="fas fa-coins"></i> Доходи, грошові активи та банківські установи (розділи 11, 12, 12.1)
+        </div>
+
+        <div class="list-item">
+          • <strong>Розділ 11 «Доходи, у тому числі подарунки»:</strong> відображаються всі доходи суб’єкта декларування та членів сім’ї (зарплата, гонорари, дивіденди, проценти, роялті, аліменти, пенсія, грошові соцвиплати та субсидії тощо) <strong>незалежно від розміру</strong>, з урахуванням нарахованих податків і зборів. Однорідні доходи від одного джерела за звітний період подаються однією сумою, різних видів — окремо. Нарахований, але фактично не отриманий дохід декларується у звітному періоді його отримання.<br>
+          <strong>Два винятки для розділу 11:</strong><br>
+          1) <em>Подарунки:</em> декларуються лише при вартості понад <strong>5 ПМ</strong>, а для грошових подарунків — якщо сума від однієї особи (групи осіб) за рік перевищує <strong>5 ПМ</strong>.<br>
+          2) <em>Службові відрядження:</em> не декларуються кошти, отримані для відшкодування або покриття витрат на відрядження за рахунок державного чи місцевого бюджету, міжнародних міжурядових організацій, міжнародної технічної допомоги або організатора (співорганізатора) заходу.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 12 «Грошові активи»:</strong> декларуються готівка, кошти на рахунках, внески до кредитних спілок і небанківських фінустанов, позичені третім особам кошти, поворотна фінансова допомога та дорогоцінні (банківські) метали на кінець звітного періоду — за умови, що їхня сукупна вартість перевищує <strong>50 ПМ</strong>. <strong>Важливо:</strong> грошові активи суб’єкта декларування та членів його сім’ї <strong>не сумуються</strong> (поріг 50 ПМ визначається для кожного окремо).
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 12.1 «Банківські та інші фінансові установи, у тому числі за кордоном...»:</strong> зазначаються всі установи в Україні та за її межами, де у суб’єкта або членів сім’ї відкрито рахунки (зокрема відкриті третіми особами на їхнє ім’я) чи зберігаються кошти або інше майно (індивідуальні банківські сейфи). Крім самої установи, вказуються особи з правом розпорядження рахунком або доступом до сейфа, а також особи, які відкрили рахунок на ім’я суб’єкта/члена сім’ї чи орендували сейф. Виняток — рахунки в АТ «Ощадбанк» із некомпенсованими заощадженнями громадян України, внесеними до 02 січня 1992 року в установи Ощадбанку СРСР на території України.
+        </div>
+
+        <div class="subsection-title">
+          <i class="fas fa-file-invoice-dollar"></i> Фінансові зобов’язання, видатки, сумісництво та об’єднання (розділи 13–16)
+        </div>
+
+        <div class="list-item">
+          • <strong>Розділ 13 «Фінансові зобов’язання»:</strong> позики (кредити) суб’єкта та членів сім’ї відображаються, якщо виконується хоча б одна з трьох умов: отримана у звітному періоді сума перевищує <strong>50 ПМ</strong>, або залишок на початок періоду перевищує <strong>50 ПМ</strong>, або залишок на кінець періоду перевищує <strong>50 ПМ</strong> (у перших двох випадках інформація подається навіть за нульового залишку на кінець року). Для позик (кредитів) зазначаються сплачені в рахунок основної суми та процентів кошти, поручителі (за наявності) й майнове забезпечення (вид, місцезнаходження, вартість і власник). Інші зобов’язання (лізинг, страхування, недержавне пенсійне забезпечення) декларуються лише тоді, коли їх розмір на кінець періоду перевищує <strong>50 ПМ</strong>.
+        </div>
+
+        <div class="update-box">
+          <div class="update-box-title"><i class="fas fa-user-lock"></i> Принцип суб’єктності розділів 14, 15 та 16</div>
+          Розділи 14, 15 та 16 заповнюються <strong>виключно щодо суб’єкта декларування</strong> — відомості про членів сім’ї в цих трьох розділах декларуванню не підлягають.
+        </div>
+
+        <div class="list-item">
+          • <strong>Розділ 14 «Видатки та правочини суб’єкта декларування»:</strong> зазначаються правочини з предметом вартістю понад <strong>50 ПМ</strong> і разові видатки, кожен із яких перевищує <strong>50 ПМ</strong>. Видатки до 50 ПМ не сумуються (навіть у межах одного правочину). Якщо правочин не супроводжувався видатком, обирається позначка «Не застосовується».
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 15 «Робота за сумісництвом суб’єкта декларування»:</strong> декларується будь-яка посада чи робота за трудовим договором (контрактом) у звітному періоді <strong>незалежно від тривалості та оплатності</strong>.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 16 «Входження суб’єкта декларування до керівних, ревізійних чи наглядових органів об’єднань, організацій, членство в таких об’єднаннях (організаціях)»:</strong> відображаються участь в органах або членство у громадських, благодійних, саморегулівних чи самоврядних професійних об’єднаннях.
+        </div>
+
+        <!-- Table 4 -->
+        <div class="table-view-container">
+          <table class="columns-table">
+            <thead>
+              <tr>
+                <th style="width: 28%;">Розділ декларації</th>
+                <th style="width: 20%;">Порогове значення (у ПМ)</th>
+                <th style="width: 14%;">Чи декларуються дані членів сім’ї</th>
+                <th style="width: 38%;">Ключовий нюанс</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Розділ 5 (Цінне рухоме майно)</strong></td>
+                <td>Понад 100 ПМ</td>
+                <td>Так</td>
+                <td>Необов’язковість вартості й дати для майна, набутого до першої е-декларації.</td>
+              </tr>
+              <tr>
+                <td><strong>Розділ 6 (Транспортні засоби)</strong></td>
+                <td>Без порогу</td>
+                <td>Так</td>
+                <td>Обов’язковий VIN-код (за наявності).</td>
+              </tr>
+              <tr>
+                <td><strong>Розділ 11 (Доходи, подарунки)</strong></td>
+                <td>Доходи — без порогу; подарунки — понад 5 ПМ</td>
+                <td>Так</td>
+                <td>Сума з урахуванням податків і зборів; відрядження за кошти бюджету/організацій не декларуються.</td>
+              </tr>
+              <tr>
+                <td><strong>Розділ 12 (Грошові активи)</strong></td>
+                <td>Понад 50 ПМ сукупно</td>
+                <td>Так</td>
+                <td>Активи суб’єкта та членів сім’ї не сумуються.</td>
+              </tr>
+              <tr>
+                <td><strong>Розділ 13 (Фінансові зобов’язання)</strong></td>
+                <td>Понад 50 ПМ</td>
+                <td>Так</td>
+                <td>Для кредитів поріг перевіряється на дату отримання, початок і кінець року.</td>
+              </tr>
+              <tr>
+                <td><strong>Розділ 14 (Видатки та правочини)</strong></td>
+                <td>Понад 50 ПМ</td>
+                <td>Ні</td>
+                <td>Видатки до 50 ПМ не сумуються; не заповнюється в декларації кандидата.</td>
+              </tr>
+              <tr>
+                <td><strong>Розділ 15 (Робота за сумісництвом)</strong></td>
+                <td>Без порогу</td>
+                <td>Ні</td>
+                <td>Незалежно від тривалості та оплатності.</td>
+              </tr>
+              <tr>
+                <td><strong>Розділ 16 (Органи та членство в об’єднаннях)</strong></td>
+                <td>Без порогу</td>
+                <td>Ні</td>
+                <td>Окремо зазначається входження до органів та членство.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-caption">Таблиця 4. Зведена таблиця порогових значень та суб’єктного складу за ключовими розділами декларації</p>
+
+        <p class="text-paragraph">
+          На відміну від щорічної декларації, яка підсумовує минулий календарний рік, відкриття валютного рахунка за кордоном вимагає оперативного інформування НАЗК протягом поточного року.
+        </p>
+
+        <!-- Section 6 -->
+        <div class="instruction-section-title">
+          <i class="fas fa-globe"></i> 6. Спеціальний обов’язок: інформування НАЗК про відкриття валютного рахунка в банку-нерезиденті
+        </div>
+
+        <p class="text-paragraph">
+          Згідно з <strong>Порядком № 451/21</strong>, у разі відкриття суб’єктом декларування або членом його сім’ї валютного рахунка в установі банку-нерезидента суб’єкт зобов’язаний повідомити про це Національне агентство у <strong>десятиденний строк</strong>.
+        </p>
+
+        <div class="callout-box">
+          <strong><i class="fas fa-hourglass-start"></i> Момент початку відліку 10-денного строку:</strong><br>
+          • Якщо рахунок відкрив <strong>сам суб’єкт декларування</strong> — з дня відкриття цього валютного рахунка.<br>
+          • Якщо рахунок відкрив <strong>член сім’ї</strong> — з дня, коли суб’єкт декларування чи член його сім’ї відкрив рахунок, або з дня, коли суб’єкту декларування <strong>стало відомо або повинно було стати відомо</strong> про відкриття такого рахунка членом сім’ї.
+        </div>
+
+        <p class="text-paragraph">
+          Повідомлення подається особисто в електронній формі через персональний електронний кабінет у Реєстрі та підписується <strong>КЕП або УЕП</strong> після підтвердження ознайомлення з Порядком і перевірки даних — незалежно від перебування особи в Україні чи за кордоном (паперова копія не надсилається). Важлива гарантія приватності: подані повідомлення включаються до Реєстру, але <strong>не оприлюднюються в його публічній частині</strong>.
+        </p>
+
+        <div class="subsection-title">
+          <i class="fas fa-layer-group"></i> Правила подання при відкритті декількох рахунків та у разі відмови члена сім’ї
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-file-alt"></i> Одне повідомлення</div>
+            <div class="flow-card-desc">
+              Подається, якщо суб’єкт декларування або член його сім’ї відкрив <strong>в один день декілька рахунків в одній установі банку-нерезидента</strong> (зазначаються номери всіх рахунків і місцезнаходження банку).
+            </div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-copy"></i> Окремі повідомлення</div>
+            <div class="flow-card-desc">
+              Подаються, якщо рахунки відкриті в один день <strong>як суб’єктом, так і членом сім’ї</strong> (щодо кожної особи окремо), або якщо рахунки відкриті <strong>в різних установах банків-нерезидентів</strong> (щодо кожної установи окремо).
+            </div>
+          </div>
+        </div>
+
+        <p class="text-paragraph">
+          Якщо рахунок відкритий членом сім’ї, який <strong>відмовився надати всю або частину інформації</strong>, суб’єкт декларування вказує у повідомленні всю відому йому інформацію про такий рахунок та установу банку-нерезидента.
+        </p>
+
+        <div class="subsection-title">
+          <i class="fas fa-list-alt"></i> Структура електронної форми повідомлення (Додаток до Порядку № 451/21)
+        </div>
+
+        <div class="list-item">
+          • <strong>Розділ 1 «Інформація про суб’єкта декларування»:</strong> ПІБ (за наявності), дата народження, РНОКПП (за наявності), реквізити паспорта громадянина України, УНЗР (за наявності), а також дані про місце роботи чи служби (код ЄДРПОУ, найменування органу, посада, тип і категорія посади).
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 2 «Інформація про члена сім’ї суб’єкта декларування, який відкрив валютний рахунок»:</strong> заповнюється лише тоді, коли рахунок відкрито членом сім’ї; містить зв’язок із суб’єктом, ПІБ (за наявності), громадянство, дату народження, РНОКПП (за наявності), реквізити паспорта громадянина України або свідоцтва про народження.
+        </div>
+        <div class="list-item">
+          • <strong>Розділ 3 «Інформація про валютний рахунок»:</strong> особа, яка відкрила рахунок; найменування установи банку-нерезидента <strong>англійською мовою</strong>; повна адреса місцезнаходження установи <strong>англійською мовою</strong>; SWIFT BIC-код установи (або код іншої міжнародної платіжної системи); номер рахунка; валюта; дата відкриття рахунка.
+        </div>
+
+        <p class="text-paragraph">
+          Підтвердженням успішного подання повідомлення до Реєстру є надсилання відповідного сповіщення на електронну пошту суб’єкта декларування та до його персонального електронного кабінету.
+        </p>
+
+        <!-- Section 7 -->
+        <div class="instruction-section-title">
+          <i class="fas fa-check-double"></i> 7. Підсумки заняття та запитання для закріплення матеріалу
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-laptop"></i> Тільки електронна форма</div>
+            <div class="flow-card-desc">І декларації (№ 252/23), і повідомлення про валютний рахунок (№ 451/21) подаються особисто в кабінеті Реєстру з КЕП або УЕП, без паперових копій.</div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-stopwatch"></i> Дисципліна строків</div>
+            <div class="flow-card-desc">До 01 квітня — щорічна; 30 днів — при звільненні та для одноразового самостійного виправлення; 10 днів — повідомлення про валютний рахунок та виправлення після перевірки НАЗК або рішення суду.</div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-ruler"></i> Точність у деталях</div>
+            <div class="flow-card-desc">Перевіряйте пороги у ПМ станом на 01 січня звітного року (5 ПМ, 50 ПМ, 100 ПМ), не сумуйте грошові активи членів сім’ї між собою й із суб’єктом та не вносьте дані сім’ї до розділів 14–16.</div>
+          </div>
+
+          <div class="flow-card">
+            <div class="flow-card-num"><i class="fas fa-user-shield"></i> Фіксація відмови сім’ї</div>
+            <div class="flow-card-desc">У разі відмови члена сім’ї надати відомості обирайте відповідну позначку (у декларації) та вносьте всю наявну у вас інформацію.</div>
+          </div>
+        </div>
+
+        <div class="callout-box" style="margin-top: var(--spacing-md);">
+          <strong><i class="fas fa-question-circle"></i> Контрольні запитання для практичної частини заняття:</strong>
+          <div style="margin-top: 8px; line-height: 1.65;">
+            1. У яких випадках державний службовець, який звільнився з посади, звільняється від обов’язку подавати декларацію при звільненні?<br>
+            2. Чим відрізняється порядок подання виправленої декларації протягом 30 днів після первинної від порядку подання виправленої декларації за результатами повної перевірки НАЗК?<br>
+            3. За якої умови особа, яка займає посаду з високим рівнем корупційних ризиків, зобов’язана декларувати майно третьої особи, і який виняток діє щодо майна юридичної особи-бенефіціара?<br>
+            4. Які числові показники в декларації підлягають математичному округленню до одиниці, а які повинні зазначатися точно за документами?<br>
+            5. Як правильно оформити повідомлення до НАЗК, якщо в один день дружина державного службовця відкрила два валютні рахунки в одному іноземному банку, а сам державний службовець — один рахунок у цьому ж банку?
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026. Засоби візуалізації розроблено на основі <strong>Exchanger Coffee Design System</strong>.<span id="visitor-counter"> <i class="fas fa-coffee" style="font-size: 0.85em;" title="Кава"></i></span></p>
+    </footer>
+  </div>
+
+  <!-- In-page theme control script -->
+  <script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const darkOpt = document.getElementById('theme-dark-opt');
+    const lightOpt = document.getElementById('theme-light-opt');
+
+    function applyTheme(theme) {
+      if (theme === 'light') {
+        document.body.classList.add('light-theme');
+        darkOpt.classList.remove('active');
+        lightOpt.classList.add('active');
+      } else {
+        document.body.classList.remove('light-theme');
+        darkOpt.classList.add('active');
+        lightOpt.classList.remove('active');
+      }
+      localStorage.setItem('coffee-theme', theme);
+    }
+
+    // Initialize theme from storage
+    const storedTheme = localStorage.getItem('coffee-theme') || 'dark';
+    applyTheme(storedTheme);
+
+    // Toggle click handler
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.body.classList.contains('light-theme') ? 'dark' : 'light';
+      applyTheme(currentTheme);
+    });
+  </script>
+  <!-- Visitor Counter Script -->
+  <script>
+    (function() {
+      const counterSpan = document.getElementById('visitor-counter');
+      if (counterSpan) {
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/wiki.lexis.blog')
+          .then(response => response.json())
+          .then(data => {
+            if (data && data.value !== undefined) {
+              counterSpan.textContent = ' ' + data.value;
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
