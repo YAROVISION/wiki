@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Додаток 2 (АП2) - Довідник граф звітності</title>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wiki.lexis.blog/ap2.html">
+  <meta property="og:title" content="Додаток 2 (АП2) - Довідник граф звітності">
+  <meta property="og:description" content="Інтерактивний посібник із підказками для заповнення Додатка 2 (АП2) до звіту про виконання заходів, визначених у Реєстрі ризиків.">
+  <meta property="og:image" content="https://wiki.lexis.blog/img/mainboard_background.jpg">
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image">
+  <meta property="twitter:url" content="https://wiki.lexis.blog/ap2.html">
+  <meta property="twitter:title" content="Додаток 2 (АП2) - Довідник граф звітності">
+  <meta property="twitter:description" content="Інтерактивний посібник із підказками для заповнення Додатка 2 (АП2) до звіту про виконання заходів, визначених у Реєстрі ризиків.">
+  <meta property="twitter:image" content="https://wiki.lexis.blog/img/mainboard_background.jpg">
+
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Link to the design stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    .letter-nav-link.district-level {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent-hover);
+      color: #FFFFFF;
+    }
+    .letter-nav-link.district-level:hover {
+      background-color: var(--color-accent-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header>
+      <a href="index.html" class="header-title-link" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: var(--spacing-md);">
+        <i class="fas fa-coffee logo-icon"></i>
+        <div class="header-titles">
+          <h1>
+            <span class="desktop-title">Довідник граф звітності</span>
+            <span class="mobile-title">Довідник звітності</span>
+          </h1>
+        </div>
+      </a>
+      <div class="header-actions">
+        <!-- Theme Toggle Switcher -->
+        <div class="theme-switch-container" id="theme-toggle" title="Змінити тему оформлення">
+          <div class="theme-switch-option active" id="theme-dark-opt"><i class="fas fa-moon"></i></div>
+          <div class="theme-switch-option" id="theme-light-opt"><i class="fas fa-sun"></i></div>
+          <div class="theme-switch-slider"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Document Banner -->
+      <section style="background-color: var(--surface-color); border-radius: var(--radius-lg); padding: var(--spacing-md) var(--spacing-lg); border: 1px solid rgba(203, 178, 156, var(--border-opacity)); box-shadow: 0 4px 10px var(--shadow-color);">
+        <h2 style="font-size: 1.1rem; color: var(--color-accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700;">
+          <i class="fas fa-file-invoice"></i> Додаток 2 (АП2)
+        </h2>
+        <p style="font-size: 0.9rem; line-height: 1.45; color: var(--text-primary); font-weight: 500;">
+          Підказки для заповнення Додатка 2 Звіту АП.
+        </p>
+        <p style="font-size: 0.82rem; line-height: 1.45; color: var(--text-secondary); margin-top: 8px;">
+          Наведено лише <strong>30 рядків без хрестика</strong> у стовпчику <strong>I</strong>. Номер і назва кожного пункту відповідають номеру рядка в Excel. Зразок відповіді сформовано на основі стовпчика <strong>F</strong> (із зазначенням строку зі стовпчика <strong>D</strong>, якщо він вказаний) та призначений для внесення у <strong>стовпчик I «Опис результатів виконання заходів впливу на корупційний ризик або інформація про причини невиконання»</strong>.
+        </p>
+        <p style="font-size: 0.82rem; line-height: 1.45; color: var(--color-accent); font-weight: 600; margin-top: 8px;">
+          Номери, позначені кольором, заповнюються Установами районного рівня.
+        </p>
+      </section>
+
+      <!-- Quick Row Numbers Navigation -->
+      <section class="letters-navigation-panel" id="rows-nav-section">
+        <h3 class="nav-title"><i class="fas fa-compass"></i> Швидкий перехід за номером рядка в Excel:</h3>
+        <div class="letters-container" id="rows-nav-container">
+          <!-- Populated dynamically by ap2_app.js -->
+        </div>
+      </section>
+
+      <!-- Search & View Controller Panel -->
+      <section class="control-panel">
+        <div class="search-filter-row">
+          <!-- Search box -->
+          <div class="search-box-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="search-input" class="search-input" placeholder="Пошук за номером рядка, заходом, строком або зразком...">
+          </div>
+
+          <!-- View modes toggle buttons -->
+          <div class="view-actions">
+            <button class="view-toggle-btn active" id="view-grid" title="Плитка">
+              <i class="fas fa-th-large"></i>
+            </button>
+            <button class="view-toggle-btn" id="view-table" title="Таблиця">
+              <i class="fas fa-list"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Grid / Table View Container -->
+      <section id="results-container">
+        <!-- Rendered dynamically by ap2_app.js -->
+        <div style="display: flex; justify-content: center; padding: 50px;">
+          <i class="fas fa-spinner fa-spin" style="font-size: 2.5rem; color: var(--color-accent);"></i>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026. Засоби візуалізації розроблено на основі <strong>Exchanger Coffee Design System</strong>.<span id="visitor-counter"> <i class="fas fa-coffee" style="font-size: 0.85em;" title="Кава"></i></span></p>
+    </footer>
+  </div>
+
+  <!-- Details View Dialog/Modal Overlay -->
+  <div class="modal-overlay" id="details-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title-row">
+          <div class="col-badge" id="modal-row-badge" style="width: 44px; height: 36px; font-size: 1rem;">10</div>
+          <h2 id="modal-title" style="font-size: 1.1rem; font-weight: 700;">Рядок <span id="modal-row-number">10</span></h2>
+        </div>
+        <button class="modal-close-btn" id="modal-close"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <span class="modal-label">Куди вносити відповідь</span>
+          <span class="modal-value" id="modal-target-col" style="font-weight: 700; color: var(--color-accent);">Стовпчик I — Опис результатів виконання заходів впливу на корупційний ризик або інформація про причини невиконання</span>
+        </div>
+        <div class="modal-section">
+          <span class="modal-label">Захід впливу на корупційний ризик (стовпчик C)</span>
+          <span class="modal-value" id="modal-measure">Опис заходу</span>
+        </div>
+        <div class="modal-section">
+          <span class="modal-label">Термін (строк) виконання заходу (стовпчик D)</span>
+          <span class="modal-value" id="modal-deadline">Строк</span>
+        </div>
+        <div class="modal-section">
+          <span class="modal-label">Відповідальні виконавці (стовпчик E)</span>
+          <span class="modal-value" id="modal-responsible" style="font-size: 0.88rem;">Виконавці</span>
+        </div>
+        <div class="modal-section" style="background-color: rgba(139, 94, 60, 0.08); padding: var(--spacing-sm) var(--spacing-md); border-left: 4px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0;">
+          <span class="modal-label">Зразок відповіді для стовпчика I (на основі стовпчика F та строку D)</span>
+          <span class="modal-value" id="modal-sample" style="font-size: 0.92rem; font-weight: 500;">Текст зразка</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="primary-btn" id="modal-copy-btn"><i class="far fa-copy"></i> Копіювати зразок для стовпчика I</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast">Повідомлення</div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top-btn" id="back-to-top" title="Вгору">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- Import JS scripts -->
+  <script src="ap2_app.js"></script>
+  <!-- Visitor Counter Script -->
+  <script>
+    (function() {
+      const counterSpan = document.getElementById('visitor-counter');
+      if (counterSpan) {
+        fetch('https://countapi.mileshilliard.com/api/v1/hit/wiki.lexis.blog')
+          .then(response => response.json())
+          .then(data => {
+            if (data && data.value !== undefined) {
+              counterSpan.textContent = ' ' + data.value;
+            }
+          })
+          .catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>
