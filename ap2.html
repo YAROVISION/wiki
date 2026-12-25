@@ -33,6 +33,51 @@
     .letter-nav-link.district-level:hover {
       background-color: var(--color-accent-hover);
     }
+    .sample-blocks-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .sample-block {
+      background-color: rgba(139, 94, 60, 0.08);
+      padding: 8px 10px;
+      border-left: 3px solid var(--color-accent);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    }
+    .sample-block.sample-g {
+      border-left-color: #3b82f6;
+      background-color: rgba(59, 130, 246, 0.08);
+    }
+    .sample-block.sample-h {
+      border-left-color: #10b981;
+      background-color: rgba(16, 185, 129, 0.08);
+    }
+    .sample-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .sample-copy-inline-btn {
+      background: transparent;
+      border: 1px solid rgba(203, 178, 156, 0.35);
+      color: var(--text-secondary);
+      border-radius: var(--radius-sm);
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+    .sample-copy-inline-btn:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+      background-color: rgba(139, 94, 60, 0.1);
+    }
   </style>
 </head>
 <body>
@@ -69,7 +114,7 @@
           Підказки для заповнення Додатка 2 Звіту АП.
         </p>
         <p style="font-size: 0.82rem; line-height: 1.45; color: var(--text-secondary); margin-top: 8px;">
-          Наведено лише <strong>30 рядків без хрестика</strong> у стовпчику <strong>I</strong>. Номер і назва кожного пункту відповідають номеру рядка в Excel. Зразок відповіді сформовано на основі стовпчика <strong>F</strong> (із зазначенням строку зі стовпчика <strong>D</strong>, якщо він вказаний) та призначений для внесення у <strong>стовпчик I «Опис результатів виконання заходів впливу на корупційний ризик або інформація про причини невиконання»</strong>.
+          Наведено лише <strong>30 рядків без хрестика</strong> у стовпчику <strong>I</strong>. Номер і назва кожного пункту відповідають номеру рядка в Excel. Для кожного рядка наведено індивідуальні зразки відповідей у такому порядку: <strong>1) стовпчик G</strong> (строк виконання на основі стовпчика <strong>D</strong>), <strong>2) стовпчик H</strong> (рекомендований статус виконання: <em>виконано</em>, <em>у стадії виконання</em>, <em>виконано частково (постійно виконується)</em>, <em>не виконано</em>, <em>Строк виконання не настав</em>) та <strong>3) стовпчик I</strong> (опис результатів виконання заходів або причин невиконання).
         </p>
         <p style="font-size: 0.82rem; line-height: 1.45; color: var(--color-accent); font-weight: 600; margin-top: 8px;">
           Номери, позначені кольором, заповнюються Установами районного рівня.
@@ -132,8 +177,8 @@
       </div>
       <div class="modal-body">
         <div class="modal-section">
-          <span class="modal-label">Куди вносити відповідь</span>
-          <span class="modal-value" id="modal-target-col" style="font-weight: 700; color: var(--color-accent);">Стовпчик I — Опис результатів виконання заходів впливу на корупційний ризик або інформація про причини невиконання</span>
+          <span class="modal-label">Куди вносити відповіді</span>
+          <span class="modal-value" id="modal-target-col" style="font-weight: 700; color: var(--color-accent);">Стовпчики G, H, I (зверху вниз у відповідному порядку)</span>
         </div>
         <div class="modal-section">
           <span class="modal-label">Захід впливу на корупційний ризик (стовпчик C)</span>
@@ -147,8 +192,24 @@
           <span class="modal-label">Відповідальні виконавці (стовпчик E)</span>
           <span class="modal-value" id="modal-responsible" style="font-size: 0.88rem;">Виконавці</span>
         </div>
-        <div class="modal-section" style="background-color: rgba(139, 94, 60, 0.08); padding: var(--spacing-sm) var(--spacing-md); border-left: 4px solid var(--color-accent); border-radius: 0 var(--radius-md) var(--radius-md) 0;">
-          <span class="modal-label">Зразок відповіді для стовпчика I (на основі стовпчика F та строку D)</span>
+        <div class="modal-section sample-block sample-g">
+          <div class="sample-block-header">
+            <span class="modal-label" style="margin-bottom: 0;">1. Зразок відповіді для стовпчика G</span>
+            <button type="button" class="sample-copy-inline-btn" id="modal-copy-g-btn"><i class="far fa-copy"></i> Копіювати G</button>
+          </div>
+          <span class="modal-value" id="modal-sample-g" style="font-size: 0.9rem; font-weight: 600;">Строк</span>
+        </div>
+        <div class="modal-section sample-block sample-h">
+          <div class="sample-block-header">
+            <span class="modal-label" style="margin-bottom: 0;">2. Зразок відповіді для стовпчика H</span>
+            <button type="button" class="sample-copy-inline-btn" id="modal-copy-h-btn"><i class="far fa-copy"></i> Копіювати H</button>
+          </div>
+          <span class="modal-value" id="modal-sample-h" style="font-size: 0.9rem; font-weight: 600;">Статус</span>
+        </div>
+        <div class="modal-section sample-block">
+          <div class="sample-block-header">
+            <span class="modal-label" style="margin-bottom: 0;">3. Зразок відповіді для стовпчика I</span>
+          </div>
           <span class="modal-value" id="modal-sample" style="font-size: 0.92rem; font-weight: 500;">Текст зразка</span>
         </div>
       </div>
