@@ -441,10 +441,12 @@ function setTheme(theme) {
   localStorage.setItem('wiki_theme', theme);
 
   if (theme === 'light') {
+    document.body.classList.add('light-theme');
     themeToggle.classList.add('light');
     lightOpt.classList.add('active');
     darkOpt.classList.remove('active');
   } else {
+    document.body.classList.remove('light-theme');
     themeToggle.classList.remove('light');
     darkOpt.classList.add('active');
     lightOpt.classList.remove('active');
